@@ -151,7 +151,7 @@ async function explain(reason: unknown): Promise<string> {
                 :to="otherDates(item)"
                 class="flex min-h-10 items-center underline underline-offset-4"
               >
-                See open dates
+                See available dates
               </RouterLink>
             </div>
           </li>

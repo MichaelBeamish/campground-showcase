@@ -13,7 +13,7 @@ import FilterBar from '../components/FilterBar.vue'
 import SearchBox from '../components/SearchBox.vue'
 import SiteCalendar from '../components/SiteCalendar.vue'
 import SiteDetails from '../components/SiteDetails.vue'
-import SiteMap, { type SiteStatus } from '../components/SiteMap.vue'
+import SiteMap, { type Look, type SiteStatus } from '../components/SiteMap.vue'
 import {
   countFilters,
   matchesFilters,
@@ -83,22 +83,48 @@ const calendarSites = computed(() =>
   onlyOpen.value && results.value.length ? results.value : suitable.value,
 )
 
-/** What a site is to this guest. "Booked" is only for sites that would suit them: the rest they ruled out themselves. */
-function status(site: Site): SiteStatus {
-  const other = (label: string): SiteStatus => ({ look: 'other', label })
+/** A red edge always means someone else has the site. Faded means the guest's own search ruled it out. */
+const NO_MATCH = "Doesn't match your search"
+const LOOKS = {
+  open: {
+    label: 'Available',
+    pad: 'border-on-primary bg-primary group-hover:bg-primary-strong',
+    text: 'text-on-primary',
+  },
+  taken: {
+    label: 'Unavailable',
+    pad: 'border-map-taken-edge bg-map-taken',
+    text: 'text-ink',
+  },
+  other: {
+    label: NO_MATCH,
+    pad: 'border-card/60 bg-card/40',
+    text: 'text-ink-soft',
+    optional: true,
+  },
+  otherTaken: {
+    label: NO_MATCH,
+    pad: 'border-map-taken-edge/75 bg-card/40',
+    text: 'text-ink-soft',
+    optional: true,
+  },
+} satisfies Record<string, Look>
+
+/** What a site is to this guest. The word "booked" is kept for the guest's own bookings. */
+function status(site: Site): SiteStatus<keyof typeof LOOKS> {
   if (!fits(site)) {
     const label = site.maxLength ? 'Too short for your camper' : "Doesn't take campers"
-    return { look: open(site) || wrongDates.value ? 'other' : 'otherBooked', label }
+    return { look: open(site) || wrongDates.value ? 'other' : 'otherTaken', label }
   }
-  if (wrongDates.value) return other(wrongDates.value)
+  if (wrongDates.value) return { look: 'other', label: wrongDates.value }
   if (!matchesFilters(site, filters.value)) {
     return open(site)
-      ? other("Open, but doesn't match your filters")
-      : { look: 'otherBooked', label: "Booked, and doesn't match your filters" }
+      ? { look: 'other', label: "Available, but doesn't match your filters" }
+      : { look: 'otherTaken', label: "Unavailable, and doesn't match your filters" }
   }
   return open(site)
-    ? { look: 'open', label: 'open' }
-    : { look: 'booked', label: 'Booked on these dates' }
+    ? { look: 'open', label: 'available' }
+    : { look: 'taken', label: 'Unavailable on these dates' }
 }
 
 const groups = computed(() =>
@@ -142,7 +168,7 @@ function select(id: string | null) {
   selectedId.value = id === selectedId.value ? null : id
 }
 
-/** From a booked site's details: that site must be on the calendar, even if booked ones were hidden. */
+/** From an unavailable site's details: it must be on the calendar, even if such sites were hidden. */
 function seeOpenDates() {
   onlyOpen.value = false
   go({ view: 'calendar' })
@@ -162,10 +188,10 @@ function seeOpenDates() {
 
     <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
       <p role="status">
-        <template v-if="loading === 'busy'">Checking open sites…</template>
+        <template v-if="loading === 'busy'">Checking available sites…</template>
         <template v-else-if="loading === 'ready'">
           <strong>{{ results.length }} of {{ SITES.length }} sites</strong>
-          open {{ formatDay(search.arrive) }} to {{ formatDay(search.depart) }}
+          available {{ formatDay(search.arrive) }} to {{ formatDay(search.depart) }}
         </template>
       </p>
       <div class="flex gap-2" role="group" aria-label="View">
@@ -188,7 +214,7 @@ function seeOpenDates() {
     </div>
 
     <div v-if="loading === 'failed'" class="card mt-4 p-6" role="alert">
-      <p class="font-semibold">We couldn't check which sites are open.</p>
+      <p class="font-semibold">We couldn't check which sites are available.</p>
       <button type="button" class="btn-accent mt-3" @click="load">Try again</button>
     </div>
 
@@ -198,7 +224,9 @@ function seeOpenDates() {
         <p class="mt-1">Please change your dates and search again.</p>
       </template>
       <template v-else-if="suitable.length">
-        <p class="text-lg font-semibold">Nothing that suits you is open for all of these dates.</p>
+        <p class="text-lg font-semibold">
+          Nothing that suits you is available for all of these dates.
+        </p>
         <p class="mt-1">{{ suitable.length }} of our sites would suit you on other dates.</p>
         <button
           v-if="view !== 'calendar'"
@@ -206,7 +234,7 @@ function seeOpenDates() {
           class="btn-accent mt-3"
           @click="go({ view: 'calendar' })"
         >
-          See when they're open
+          See when they're available
         </button>
       </template>
       <p v-else-if="!countFilters(filters)" class="text-lg font-semibold">
@@ -246,13 +274,14 @@ function seeOpenDates() {
           class="flex min-h-11 items-center gap-3 border-b border-line px-3 py-2 text-sm font-semibold"
         >
           <input v-model="onlyOpen" type="checkbox" class="size-5 shrink-0 accent-primary" />
-          Only show sites open {{ formatDay(search.arrive) }} to {{ formatDay(search.depart) }}
+          Only show sites available {{ formatDay(search.arrive) }} to {{ formatDay(search.depart) }}
         </label>
       </SiteCalendar>
       <SiteMap
         v-else-if="view !== 'calendar'"
         :sites="SITES"
         :selected-id="selectedId"
+        :looks="LOOKS"
         :status="status"
         class="min-w-0 lg:sticky lg:top-4 lg:block"
         :class="view === 'list' ? 'hidden' : ''"

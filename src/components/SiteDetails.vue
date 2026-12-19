@@ -41,7 +41,7 @@ const facts = computed(() => {
     <div
       v-if="status.look !== 'open'"
       class="mt-3 flex flex-wrap items-center justify-between gap-x-4 rounded-control border-2 px-3 py-2"
-      :class="status.look === 'booked' ? 'border-map-taken-edge bg-notice' : 'border-line bg-page'"
+      :class="status.look === 'taken' ? 'border-map-taken-edge bg-notice' : 'border-line bg-page'"
     >
       <p class="font-bold">{{ status.label }}</p>
       <button
@@ -50,7 +50,7 @@ const facts = computed(() => {
         class="min-h-8 text-sm font-semibold underline underline-offset-4"
         @click="$emit('calendar')"
       >
-        See open dates
+        See available dates
       </button>
     </div>
     <p v-if="status.look !== 'open'" class="mt-2 text-ink-soft">${{ site.rate }} a night</p>

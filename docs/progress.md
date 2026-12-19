@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-18 — Task #6: host Today, Calendar and Map
+- Today: counts, arrivals, departures, and anyone overdue. Calendar: each stay is a bar with the guest's name. Map: what
+  happens on each site, on any day. All three open the same reservation details.
+- Reservations load each time the host side opens, so a booking just made as a guest is there.
+- The guest and host calendars share one grid (`CalendarGrid`), and both maps share `SiteMap` with their own colors and key.
+- Code review found that an overdue guest's site counted as free, and that a guest who never came showed as staying. Fixed and tested.
+- Owner's wording: guests read "Available" and "Unavailable". "Booked" is kept for their own booking.
+
 ## 2026-12-18 — Fix: map colors confused "booked" with "filtered out"
 - Found by the owner. Booked sites keep the red edge; sites the guest's own search rules out are now faded, with a key under the map.
   A site that is both is faded with a red edge. Choosing a selected site again closes it.

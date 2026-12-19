@@ -40,3 +40,9 @@
 - **Never trust the client.** The browser sends sites and dates, not prices. The same rules run in the browser to help, and in the API to decide.
 - **409 Conflict** means "fine request, but the situation changed", and 400 means "this request breaks the rules". The cart reacts differently to each.
 - **Data you never collect can't leak.** The card inputs aren't bound to any variable, so no code has the number.
+
+## Host pages
+- **Slots for shared structure.** `CalendarGrid` owns the days, scrolling and headings, and each calendar fills in its rows through slots.
+  The alternative, one component with an `isHost` switch, grows a new `if` with every feature.
+- **Nested routes.** `/host` has a layout route that loads the data once. Its child pages can assume it is there.
+- **Overdue is worked out, not stored.** It follows from the status, the dates and today, so it can't go stale.
