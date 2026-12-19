@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-18 — Task #9: the finished site is live
+- https://lantern-cove.mikebeamish.workers.dev now runs the whole demo, on Neon's `production` branch.
+- Checked there: a guest books for tonight, the host finds and checks in that booking, and a second visitor sees neither.
+- To publish again: apply new migrations to `production` first, if there are any, then `pnpm exec cf deploy`. The database
+  address is already stored on Cloudflare as a secret and stays there.
+
 ## 2026-12-18 — Task #8: guest pages, phone and accessibility pass, README
 - Rates, Amenities, Things to Do, Rules & FAQ, Contact. Rates are worked out from the sites; the text pages are data in
   `campground/pages.ts`, so a real campground can add one without code.
