@@ -1,7 +1,46 @@
 @import 'tailwindcss';
+@import '../campground/theme.css';
 
-/* Placeholder look. The real colors and fonts are chosen in task #2. */
-@theme {
-  --color-forest: #1f3d2f;
-  --color-cream: #faf6ee;
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background: var(--color-page);
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent-strong);
+    outline-offset: 2px;
+  }
+}
+
+/* Shared pieces that appear on many pages. */
+@layer components {
+  .btn-accent,
+  .btn-quiet {
+    @apply inline-flex min-h-11 items-center justify-center rounded-control px-5 py-2.5 font-semibold transition-colors motion-reduce:transition-none;
+  }
+  .btn-accent {
+    @apply bg-accent text-on-accent hover:bg-accent-strong;
+  }
+  .btn-quiet {
+    @apply border border-line bg-card text-ink hover:bg-page;
+  }
+  .card {
+    @apply rounded-card border border-line bg-card;
+  }
+  .field {
+    @apply block min-h-11 w-full min-w-0 rounded-control border border-line bg-card px-3 py-2 text-ink;
+  }
+  .page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
+  }
 }

@@ -2,13 +2,15 @@
 import { describe, expect, it } from 'vitest'
 import map from '../docs/architecture/code-map.md?raw'
 
-const modules = import.meta.glob('/{src,worker,campground}/**/*.{ts,vue,css}')
+const modules = import.meta.glob('/{src,worker,campground,shared}/**/*.{ts,vue,css}')
 const sourceFiles = Object.keys(modules)
   .map((path) => path.slice(1))
   .filter((path) => !path.endsWith('.test.ts'))
 const mappedFiles = [
-  ...map.matchAll(/`((?:src|worker|campground)\/[^`\s]+\.(?:ts|vue|css))`/g),
-].map((match) => match[1]!)
+  ...map.matchAll(/`((?:src|worker|campground|shared)\/[^`\s]+\.(?:ts|vue|css))`/g),
+]
+  .map((match) => match[1]!)
+  .filter((path) => !path.endsWith('.test.ts'))
 
 describe('code map', () => {
   it('lists every source file', () => {

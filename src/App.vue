@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import GuestFooter from './components/GuestFooter.vue'
+import GuestHeader from './components/GuestHeader.vue'
 
 const route = useRoute()
 const isHost = computed(() => route.path.startsWith('/host'))
@@ -12,19 +14,23 @@ const VIEWS = [
 </script>
 
 <template>
-  <div class="min-h-dvh bg-cream text-forest">
-    <nav aria-label="Demo view" class="flex justify-center gap-2 bg-forest p-2">
+  <div class="flex min-h-dvh flex-col">
+    <nav aria-label="Demo view" class="flex justify-center gap-2 bg-primary-strong p-2">
       <RouterLink
         v-for="view in VIEWS"
         :key="view.to"
         :to="view.to"
         :aria-current="view.host === isHost ? 'true' : undefined"
-        class="rounded-full px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
-        :class="view.host === isHost ? 'bg-cream text-forest' : 'text-cream hover:bg-white/10'"
+        class="flex min-h-11 items-center rounded-full px-4 text-sm font-semibold"
+        :class="
+          view.host === isHost ? 'bg-accent text-on-accent' : 'text-on-primary hover:bg-primary'
+        "
       >
         {{ view.label }}
       </RouterLink>
     </nav>
-    <RouterView />
+    <GuestHeader v-if="!isHost" />
+    <RouterView class="grow" />
+    <GuestFooter v-if="!isHost" />
   </div>
 </template>

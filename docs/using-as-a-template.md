@@ -2,8 +2,10 @@
 
 ## Change
 1. Copy the repo.
-2. Replace what's in `campground/`: details, sites, site types, rates, map and photos. *(Grows as tasks 2–3 land.)*
-3. Set the project name in `cloudflare.config.ts`, and the colors in `src/style.css`.
+2. Replace what's in `campground/`: details, sites, site types, rates, map and photos. `campground/campground.test.ts` checks your data.
+   The map can be any picture. Put each site on it with `x`, `y` and `turn`, in the picture's own units.
+3. Set the project name in `cloudflare.config.ts`, and the colors, fonts and corners in `campground/theme.css`.
+4. Replace the pictures and logo in `campground/images.ts`. Drawings follow the theme colors; photos work too.
 
 ## Add: the demo leaves these out on purpose
 Do not take real bookings without them.
