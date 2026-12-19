@@ -16,6 +16,8 @@ export const router = createRouter({
         { path: '', component: () => import('./pages/HostToday.vue') },
         { path: 'calendar', component: () => import('./pages/HostCalendar.vue') },
         { path: 'map', component: () => import('./pages/HostMap.vue') },
+        { path: 'reservations', component: () => import('./pages/HostReservations.vue') },
+        { path: 'guests', component: () => import('./pages/HostGuests.vue') },
       ],
     },
     { path: '/:rest(.*)*', redirect: '/' },

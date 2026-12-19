@@ -15,7 +15,7 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `shared/dates.ts` | Dates as `YYYY-MM-DD` text: `dateIn`, `addDays`, `nightsBetween`, `nextFriday`, `isDate`, `formatDay` |
 | `shared/availability.ts` | `isOpen`, `latestDeparture`: which nights are taken |
 | `shared/booking.ts` | The booking rules and prices, used by the cart and the API: `checkBooking`, `datesProblem`, `stayTotal` |
-| `shared/reservation.ts` | The `Reservation` type: a stay with the guest's details, for the host |
+| `shared/reservation.ts` | The `Reservation` type, for the host; what can be done with one (`actionsFor`) and what that changes (`applyAction`) |
 | `shared/picture.ts` | The `Picture` type: a drawing or an image file |
 | `src/main.ts` | Entry: sets the page title, mounts the app |
 | `src/App.vue` | The shell: the guest/host switch, then header, page and footer |
@@ -27,7 +27,8 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `src/pickNights.ts` | Choosing a stay on the calendar: `tapDay`, `canDepart` |
 | `src/calendarDays.ts` | The days along the top of both calendars |
 | `src/hostDay.ts` | What happens on a day: `todayAt`, `siteDay`, `isOverdue` |
-| `src/reservations.ts` | The host's reservations, loaded once and shared by the host pages |
+| `src/hostSearch.ts` | Finding stays and guests, and the host's word for each status |
+| `src/reservations.ts` | The host's reservations, shared by the host pages; `act` checks in, checks out or cancels |
 | `src/search.ts` | The guest's search, read from and written to the page address |
 | `src/components/GuestHeader.vue` | Logo and guest menu |
 | `src/components/GuestFooter.vue` | Contact details and the "this is a demo" note |
@@ -50,11 +51,13 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `src/pages/HostLayout.vue` | The host side: menu, and loading the reservations |
 | `src/pages/HostToday.vue` | Who arrives, who leaves, who is overdue |
 | `src/pages/HostCalendar.vue` | Every stay as a bar with the guest's name |
+| `src/pages/HostReservations.vue` | Every reservation, with search and status |
+| `src/pages/HostGuests.vue` | Everyone who has booked, with their stays |
 | `src/pages/HostMap.vue` | What happens on each site, on any day |
 | `worker/index.ts` | Entry: connects the API to the Neon database |
-| `worker/app.ts` | The API (Hono): `/api/health`, `/api/demo`, `/api/booked` (no names), `/api/bookings`, `/api/reservations`, and the check that keeps each visitor in their own copy |
+| `worker/app.ts` | The API (Hono): `/api/health`, `/api/demo`, `/api/booked` (no names), `/api/bookings`, `/api/reservations` and its actions, and the check that keeps each visitor in their own copy |
 | `worker/booking.ts` | `saveBooking`: a guest and all their stays in one statement, or nothing; `makeCode` |
-| `worker/demo.ts` | Demo copies: `createDemo`, `demoExists`, `removeOldDemos`, and the `DEMO` limits |
+| `worker/demo.ts` | Demo copies: `createDemo`, `demoExists`, `catchUp`, `removeOldDemos`, and the `DEMO` limits |
 | `worker/seed.ts` | `makeSeed`: invented guests and stays, dated around today |
 | `worker/db/schema.ts` | The tables: `demos`, `guests`, `reservations` |
 | `worker/db/connect.ts` | `connect` to Neon, and the `Database` type |

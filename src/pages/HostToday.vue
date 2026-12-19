@@ -9,19 +9,21 @@ import { todayAt } from '../hostDay'
 import { reservations, today } from '../reservations'
 
 const day = computed(() => todayAt(reservations.value, today.value))
-// Counted by site: an overdue guest and the next arrival can share one.
-const takenTonight = computed(() => new Set(day.value.tonight.map((stay) => stay.siteId)).size)
 const counts = computed(() => [
   { label: 'Arriving', value: day.value.arriving.length },
   { label: 'Leaving', value: day.value.leaving.length },
   { label: 'Staying tonight', value: day.value.tonight.length },
-  { label: 'Available tonight', value: SITES.length - takenTonight.value },
+  { label: 'Available tonight', value: SITES.length - day.value.taken },
 ])
 
 const due = (stay: Reservation) =>
   stay.status === 'booked'
-    ? `was due ${formatDay(stay.arrive)}`
-    : `should have left ${formatDay(stay.depart)}`
+    ? `Was due ${formatDay(stay.arrive)}`
+    : `Should have left ${formatDay(stay.depart)}`
+
+const done = (stay: Reservation) =>
+  stay.status === 'booked' ? '' : stay.status === 'checked-in' ? 'Checked in' : 'Checked out'
+const gone = (stay: Reservation) => (stay.status === 'checked-out' ? 'Checked out' : '')
 
 const selectedId = ref<string | null>(null)
 const selected = computed(() => reservations.value.find((stay) => stay.id === selectedId.value))
@@ -59,6 +61,7 @@ const select = (id: string) => (selectedId.value = id === selectedId.value ? nul
           title="Arriving"
           empty="Nobody arrives today."
           :stays="day.arriving"
+          :note="done"
           :selected-id="selectedId"
           @select="select"
         />
@@ -66,6 +69,7 @@ const select = (id: string) => (selectedId.value = id === selectedId.value ? nul
           title="Leaving"
           empty="Nobody leaves today."
           :stays="day.leaving"
+          :note="gone"
           :selected-id="selectedId"
           @select="select"
         />

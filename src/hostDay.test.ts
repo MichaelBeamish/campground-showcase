@@ -95,4 +95,11 @@ describe('siteDay', () => {
       'arrives',
     ])
   })
+
+  it('shows a guest who came and went today as leaving, not arriving', () => {
+    const stays = [stay('brief', TODAY, '2027-06-11', 'checked-out')]
+    const day = siteDay(stays, 'A1', TODAY, TODAY)
+    expect([day.look, day.leaving?.id, day.tonight]).toEqual(['leaving', 'brief', undefined])
+    expect(todayAt(stays, TODAY)).toMatchObject({ tonight: [], taken: 1 })
+  })
 })

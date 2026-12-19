@@ -24,6 +24,7 @@
   --color-taken-edge: #dfa99c;
   --color-map-taken: #ebe5d8; /* sites on the map that can't be booked: stronger, to show up on grass */
   --color-map-taken-edge: #c8503c;
+  --color-danger: #a83a28; /* buttons that can't be undone */
   --color-coming: #2b6f8f; /* host: guests on their way */
   --color-going: #a8512f; /* host: guests leaving that day */
   --color-notice: #fbe1d9; /* behind "Unavailable on these dates" */

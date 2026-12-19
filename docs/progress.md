@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-18 — Task #7: host actions, Reservations and Guests
+- Check in, check out and cancel from any reservation. Leaving early frees the nights that are left, and the total stays the same.
+- Reservations and Guests pages with search. Bookings with the same email show as one guest.
+- A copy opened again days later moves its sample guests along and leaves two overdue as examples. The visitor's own bookings are
+  told apart by having been made after the copy was, so no extra column was needed.
+- Code review found three bugs, fixed: a stuck cancel question, a same-day check-out shown as arriving, and a host page that
+  couldn't recover when its demo copy had run out.
+
 ## 2026-12-18 — Task #6: host Today, Calendar and Map
 - Today: counts, arrivals, departures, and anyone overdue. Calendar: each stay is a bar with the guest's name. Map: what
   happens on each site, on any day. All three open the same reservation details.

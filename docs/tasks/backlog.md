@@ -10,7 +10,7 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 | 4 | Search, filters, site details, browse by date | done |
 | 5 | Cart, mock checkout, confirmation with email preview | done |
 | 6 | Host: Today, Calendar, Map | done |
-| 7 | Host: Reservations, Guests, actions | todo |
+| 7 | Host: Reservations, Guests, actions | done |
 | 8 | Remaining guest pages; phone, accessibility and speed pass; README; portfolio link | todo |
 
 ### 1. Setup
@@ -45,8 +45,8 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
   makes sense (late arrivals and departures are shown as overdue).
 
 ### 7. Host: Reservations, Guests, actions *(rough)*
-- **Accept:** search, full guest details and stay history; check in, check out, cancel; a cancelled stay frees the site. Decide what to do
-  when the same person books twice: each checkout makes a new guest for now.
+- **Accept:** search, full guest details and stay history; check in, check out, cancel; a cancelled stay frees the site.
+  Each booking keeps the details as typed, and the Guests page groups them by email.
 
 ### 8. Finish *(rough)*
 - **Accept:** all guest pages written; keyboard and phone pass on every page; README with screenshots; portfolio card.
