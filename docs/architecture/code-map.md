@@ -15,6 +15,7 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `shared/dates.ts` | Dates as `YYYY-MM-DD` text: `dateIn`, `addDays`, `nightsBetween`, `nextFriday`, `isDate`, `formatDay` |
 | `shared/availability.ts` | `isOpen`, `latestDeparture`: which nights are taken |
 | `shared/booking.ts` | The booking rules and prices, used by the cart and the API: `checkBooking`, `datesProblem`, `stayTotal` |
+| `shared/reservation.ts` | The `Reservation` type: a stay with the guest's details, for the host |
 | `shared/picture.ts` | The `Picture` type: a drawing or an image file |
 | `src/main.ts` | Entry: sets the page title, mounts the app |
 | `src/App.vue` | The shell: the guest/host switch, then header, page and footer |
@@ -24,12 +25,19 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `src/cart.ts` | The cart, kept in this browser: `cart`, `addToCart`, `removeFromCart`, `inCart` |
 | `src/filters.ts` | The filters: matching, counting, and the page address |
 | `src/pickNights.ts` | Choosing a stay on the calendar: `tapDay`, `canDepart` |
+| `src/calendarDays.ts` | The days along the top of both calendars |
+| `src/hostDay.ts` | What happens on a day: `todayAt`, `siteDay`, `isOverdue` |
+| `src/reservations.ts` | The host's reservations, loaded once and shared by the host pages |
 | `src/search.ts` | The guest's search, read from and written to the page address |
 | `src/components/GuestHeader.vue` | Logo and guest menu |
 | `src/components/GuestFooter.vue` | Contact details and the "this is a demo" note |
 | `src/components/SearchBox.vue` | Dates and camper length form |
 | `src/components/FilterBar.vue` | Filter buttons with counts, and the price limit |
-| `src/components/SiteCalendar.vue` | Browse by date: sites × days, open or booked |
+| `src/components/CalendarGrid.vue` | The frame both calendars share: sites × days, Earlier and Later |
+| `src/components/SiteCalendar.vue` | The guest's calendar: available nights, and picking a stay |
+| `src/components/HostHeader.vue` | Host menu |
+| `src/components/StayList.vue` | A list of stays on the host's Today page |
+| `src/components/ReservationDetails.vue` | One reservation, with the guest's details |
 | `src/components/SiteMap.vue` | The map: the picture, a button per site, zoom |
 | `src/components/SiteDetails.vue` | One site's facts; a bottom sheet on phones |
 | `src/components/PaymentCard.vue` | The pretend card form; its values never leave it |
@@ -39,7 +47,10 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `src/pages/GuestSites.vue` | Sites & Map: ties together search, filters, map, list, calendar and details |
 | `src/pages/GuestCart.vue` | Cart and checkout on one page |
 | `src/pages/GuestBooked.vue` | Confirmation, with the email preview |
-| `src/pages/HostToday.vue` | Host's Today page (placeholder until task #6) |
+| `src/pages/HostLayout.vue` | The host side: menu, and loading the reservations |
+| `src/pages/HostToday.vue` | Who arrives, who leaves, who is overdue |
+| `src/pages/HostCalendar.vue` | Every stay as a bar with the guest's name |
+| `src/pages/HostMap.vue` | What happens on each site, on any day |
 | `worker/index.ts` | Entry: connects the API to the Neon database |
 | `worker/app.ts` | The API (Hono): `/api/health`, `/api/demo`, `/api/booked` (no names), `/api/bookings`, `/api/reservations`, and the check that keeps each visitor in their own copy |
 | `worker/booking.ts` | `saveBooking`: a guest and all their stays in one statement, or nothing; `makeCode` |
@@ -70,7 +81,8 @@ Config: `cloudflare.config.ts` (hosting), `vite.config.ts` (app + API), `vitest.
 | How many sample guests and stays there are | `SEED` in `worker/seed.ts` |
 | Longest stay, how far ahead guests can book, stays per booking | `BOOKING` in `shared/booking.ts` |
 | The made-up guest that fills in the checkout | `SAMPLE` in `src/pages/GuestCart.vue` |
-| How many days the calendar shows | `CALENDAR` in `src/components/SiteCalendar.vue` |
+| How many days the calendar shows | `CALENDAR` in `src/calendarDays.ts` |
 | What guests can filter by | `GROUPS` in `src/filters.ts` |
 | Map zoom limits | `ZOOM` in `src/components/SiteMap.vue` |
-| Add a page | `src/pages/`, then `src/router.ts` and `LINKS` in `src/components/GuestHeader.vue` |
+| Add a page | `src/pages/`, then `src/router.ts` and `LINKS` in `src/components/GuestHeader.vue` or `HostHeader.vue` |
+| How sites look on the map, and the map's key | `LOOKS` in `src/pages/GuestSites.vue` and `src/pages/HostMap.vue` |

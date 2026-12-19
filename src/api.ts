@@ -1,6 +1,7 @@
 /** Talks to the API. The visitor's demo copy is set up before the first request, once. */
 import type { Stay } from '../shared/availability'
 import type { Confirmation, Contact } from '../shared/booking'
+import type { Reservation } from '../shared/reservation'
 
 /** The API said no. `message` is for the guest, when the API had something to tell them. */
 export class ApiError extends Error {
@@ -51,3 +52,6 @@ export const bookStays = (guest: Contact, stays: Stay[]) =>
       stays: stays.map(({ siteId, arrive, depart }) => ({ siteId, arrive, depart })),
     }),
   })
+
+/** For the host: every reservation, with the guest's details. */
+export const getReservations = () => request<Reservation[]>('/api/reservations')

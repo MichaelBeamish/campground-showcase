@@ -5,6 +5,7 @@ import { SITES } from '../campground/areas'
 import { CAMPGROUND } from '../campground/details'
 import { checkBooking, type Confirmation } from '../shared/booking'
 import { dateIn } from '../shared/dates'
+import type { Reservation } from '../shared/reservation'
 import { saveBooking } from './booking'
 import type { Database } from './db/connect'
 import { guests, reservations } from './db/schema'
@@ -93,8 +94,9 @@ export function createApp<B extends object>(
     return c.json({ code, total, guest, stays } satisfies Confirmation, 201)
   })
 
+  /** For the host. A real site needs a login in front of this (docs/using-as-a-template.md). */
   app.get('/api/reservations', async (c) => {
-    const rows = await c.var.db
+    const rows: Reservation[] = await c.var.db
       .select({
         id: reservations.id,
         code: reservations.code,
@@ -105,6 +107,11 @@ export function createApp<B extends object>(
         total: reservations.total,
         guestId: reservations.guestId,
         guestName: guests.name,
+        email: guests.email,
+        phone: guests.phone,
+        city: guests.city,
+        camperLength: guests.camperLength,
+        notes: guests.notes,
       })
       .from(reservations)
       .innerJoin(

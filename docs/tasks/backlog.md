@@ -9,7 +9,7 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 | 3 | Database, seed data, private demo copies | done |
 | 4 | Search, filters, site details, browse by date | done |
 | 5 | Cart, mock checkout, confirmation with email preview | done |
-| 6 | Host: Today, Calendar, Map | todo |
+| 6 | Host: Today, Calendar, Map | done |
 | 7 | Host: Reservations, Guests, actions | todo |
 | 8 | Remaining guest pages; phone, accessibility and speed pass; README; portfolio link | todo |
 

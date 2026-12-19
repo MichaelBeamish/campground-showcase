@@ -9,23 +9,20 @@ const MAP = { width: 1200, height: 800 }
 /** Map width as a multiple of the space it has. Phones start closer, so sites are big enough to tap. */
 const ZOOM = { min: 1, max: 4, step: 0.5, phoneStart: 3, phoneBelow: 640 }
 
-/** How a site can look, and what the key under the map calls it. A red edge always means booked; faded, ruled out. */
-const LOOKS = {
-  open: { label: 'Open', pad: 'border-on-primary bg-primary', text: 'text-on-primary' },
-  booked: { label: 'Booked', pad: 'border-map-taken-edge bg-map-taken', text: 'text-ink' },
-  other: {
-    label: "Doesn't match your search",
-    pad: 'border-card/60 bg-card/40',
-    text: 'text-ink-soft',
-  },
-  // Not in the key: it is the two above combined.
-  otherBooked: { label: '', pad: 'border-map-taken-edge/75 bg-card/40', text: 'text-ink-soft' },
+/** How a site can look: classes for its pad and number, and its name in the key under the map. */
+export type Look = {
+  label: string
+  pad: string
+  text: string
+  /** Only in the key when the map shows it. */
+  optional?: boolean
 }
-export type SiteStatus = { look: keyof typeof LOOKS; label: string }
+export type SiteStatus<L extends string = string> = { look: L; label: string }
 
 const props = defineProps<{
   sites: Site[]
   selectedId: string | null
+  looks: Record<string, Look>
   status: (site: Site) => SiteStatus
 }>()
 const emit = defineEmits<{ select: [id: string] }>()
@@ -61,10 +58,13 @@ const shown = computed(() =>
     }
   }),
 )
-const key = computed(() => {
-  const faded = shown.value.some(({ look }) => look.startsWith('other'))
-  return [LOOKS.open, LOOKS.booked, ...(faded ? [LOOKS.other] : [])]
-})
+const key = computed(() =>
+  Object.entries(props.looks)
+    .filter(([id, { optional }]) => !optional || shown.value.some(({ look }) => look === id))
+    .map(([, look]) => look)
+    // Two looks can share a name; the key only needs it once.
+    .filter((look, index, all) => all.findIndex(({ label }) => label === look.label) === index),
+)
 </script>
 
 <template>
@@ -96,16 +96,12 @@ const key = computed(() => {
         >
           <span
             class="absolute inset-0 rounded-[0.5cqw] border-[0.2cqw] transition-colors motion-reduce:transition-none"
-            :class="
-              site.id === selectedId
-                ? 'border-on-accent bg-accent'
-                : [LOOKS[look].pad, look === 'open' ? 'group-hover:bg-primary-strong' : '']
-            "
+            :class="site.id === selectedId ? 'border-on-accent bg-accent' : looks[look]!.pad"
             :style="{ rotate: `${site.turn}deg` }"
           />
           <span
             class="relative text-[1.25cqw] font-bold"
-            :class="site.id === selectedId ? 'text-on-accent' : LOOKS[look].text"
+            :class="site.id === selectedId ? 'text-on-accent' : looks[look]!.text"
             >{{ site.id }}</span
           >
         </button>
