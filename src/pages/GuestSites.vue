@@ -4,9 +4,11 @@ import { useRoute, useRouter } from 'vue-router'
 import { AREAS, SITES } from '../../campground/areas'
 import { CAMPGROUND } from '../../campground/details'
 import { isOpen, type Stay } from '../../shared/availability'
+import { datesProblem } from '../../shared/booking'
 import { dateIn, formatDay } from '../../shared/dates'
 import { fitsCamper, type Site } from '../../shared/sites'
 import { getBookedStays } from '../api'
+import { addToCart, inCart } from '../cart'
 import FilterBar from '../components/FilterBar.vue'
 import SearchBox from '../components/SearchBox.vue'
 import SiteCalendar from '../components/SiteCalendar.vue'
@@ -65,7 +67,10 @@ async function load() {
 onMounted(load)
 
 const fits = (site: Site) => fitsCamper(site, search.value.length)
-const open = (site: Site) => isOpen(stays.value, site.id, search.value.arrive, search.value.depart)
+/** Why nobody could book these dates, such as a stay that is too long. */
+const wrongDates = computed(() => datesProblem(search.value, today))
+const open = (site: Site) =>
+  !wrongDates.value && isOpen(stays.value, site.id, search.value.arrive, search.value.depart)
 
 /** Sites that suit the guest, whatever the dates: what the calendar shows. */
 const suitable = computed(() =>
@@ -81,6 +86,7 @@ const resultIds = computed(() => new Set(results.value.map((site) => site.id)))
 
 function problem(site: Site): string | null {
   if (!fits(site)) return site.maxLength ? 'Too short for your camper' : "Doesn't take campers"
+  if (wrongDates.value) return wrongDates.value
   if (!open(site)) return 'Booked on these dates'
   return resultIds.value.has(site.id) ? null : "Doesn't match your filters"
 }
@@ -176,7 +182,11 @@ function seeOpenDates() {
     </div>
 
     <div v-else-if="loading === 'ready' && !results.length" class="card mt-4 p-6">
-      <template v-if="suitable.length">
+      <template v-if="wrongDates">
+        <p class="text-lg font-semibold">{{ wrongDates }}.</p>
+        <p class="mt-1">Please change your dates and search again.</p>
+      </template>
+      <template v-else-if="suitable.length">
         <p class="text-lg font-semibold">Nothing that suits you is open for all of these dates.</p>
         <p class="mt-1">{{ suitable.length }} of our sites would suit you on other dates.</p>
         <button
@@ -246,6 +256,8 @@ function seeOpenDates() {
           :problem="problem(selected)"
           :other-dates="view !== 'calendar' && suitable.includes(selected)"
           class="max-lg:fixed max-lg:inset-x-2 max-lg:bottom-2 max-lg:z-30 lg:mb-6"
+          :in-cart="inCart(selected.id, search.arrive, search.depart)"
+          @add="addToCart({ siteId: selected.id, ...search })"
           @close="select(null)"
           @calendar="seeOpenDates"
         />

@@ -1,6 +1,9 @@
-import { eq, sql } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { SITES } from '../campground/areas'
+import { CAMPGROUND } from '../campground/details'
+import type { Confirmation } from '../shared/booking'
+import { addDays, dateIn } from '../shared/dates'
 import { createApp } from './app'
 import type { Database } from './db/connect'
 import { demos, guests, reservations } from './db/schema'
@@ -92,6 +95,74 @@ describe('API', () => {
     for (const cookie of ['', 'demo=nonsense', `demo=${crypto.randomUUID()}`]) {
       expect((await get('/api/reservations', cookie)).status).toBe(401)
     }
+  })
+})
+
+describe('booking', () => {
+  const [site, other] = SITES.filter((site) => site.maxLength === undefined)
+  const guest = {
+    name: 'Jamie Rivers',
+    email: 'jamie@example.com',
+    phone: '(555) 555-0123',
+    city: 'Toledo, OH',
+    camperLength: null,
+  }
+  // Past the sample stays, but within the year guests can book.
+  const day = (days: number) => addDays(dateIn(CAMPGROUND.timeZone), 200 + days)
+  const stay = (siteId: string, from = 0, to = 3) => ({
+    siteId,
+    arrive: day(from),
+    depart: day(to),
+  })
+  const book = (cookie: string, stays: object[]) =>
+    app.request('/api/bookings', {
+      method: 'POST',
+      headers: { cookie },
+      body: JSON.stringify({ guest, stays }),
+    })
+  const list = async (cookie: string) =>
+    (await (await get('/api/reservations', cookie)).json()) as {
+      code: string
+      siteId: string
+      guestName: string
+      total: number
+    }[]
+
+  it('books several sites under one code, only in the visitor’s own copy', async () => {
+    const [anna, bob] = [await visit(), await visit()]
+    const response = await book(anna, [stay(site!.id), { ...stay(other!.id, 5, 6), total: 1 }])
+    expect(response.status).toBe(201)
+    const { code, total } = (await response.json()) as Confirmation
+    expect(total).toBe(site!.rate * 3 + other!.rate)
+
+    const mine = (await list(anna)).filter((row) => row.code === code)
+    expect(mine.map((row) => [row.siteId, row.guestName, row.total])).toEqual([
+      [site!.id, guest.name, site!.rate * 3],
+      [other!.id, guest.name, other!.rate],
+    ])
+    expect((await list(bob)).filter((row) => row.code === code)).toEqual([])
+  })
+
+  it('books nothing at all if one of the sites was taken', async () => {
+    const cookie = await visit()
+    expect((await book(cookie, [stay(site!.id)])).status).toBe(201)
+    const before = await list(cookie)
+    const response = await book(cookie, [stay(other!.id), stay(site!.id, 2, 4)])
+    expect(response.status).toBe(409)
+    expect(await list(cookie)).toEqual(before)
+    const people = await db
+      .select()
+      .from(guests)
+      .where(and(eq(guests.demoId, cookie.split('=')[1]!), eq(guests.name, guest.name)))
+    expect(people).toHaveLength(1)
+  })
+
+  it('refuses a request that breaks the rules', async () => {
+    const cookie = await visit()
+    expect((await book(cookie, [stay(site!.id, 3, 3)])).status).toBe(400)
+    const nonsense = { method: 'POST', headers: { cookie }, body: 'nonsense' }
+    expect((await app.request('/api/bookings', nonsense)).status).toBe(400)
+    expect((await book('', [stay(site!.id)])).status).toBe(401)
   })
 })
 

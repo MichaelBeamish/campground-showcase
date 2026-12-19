@@ -11,8 +11,10 @@ const props = defineProps<{
   problem: string | null
   /** Whether the calendar would help: the site suits the guest, just not on these dates. */
   otherDates: boolean
+  /** Already in the guest's cart for some of these nights. */
+  inCart: boolean
 }>()
-defineEmits<{ close: []; calendar: [] }>()
+defineEmits<{ close: []; calendar: []; add: [] }>()
 
 const nights = computed(() => nightsBetween(props.arrive, props.depart))
 
@@ -65,5 +67,13 @@ const facts = computed(() => {
         <dd class="font-semibold first-letter:uppercase">{{ fact.value }}</dd>
       </div>
     </dl>
+    <template v-if="!problem">
+      <RouterLink v-if="inCart" to="/cart" class="btn-primary mt-4 w-full"
+        >In your cart. Check out</RouterLink
+      >
+      <button v-else type="button" class="btn-accent mt-4 w-full" @click="$emit('add')">
+        Add to cart
+      </button>
+    </template>
   </section>
 </template>

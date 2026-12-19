@@ -33,3 +33,10 @@
   because what the browser knows may be minutes old.
 - **Faceted counts.** Each filter choice is counted as if it were switched on, so nobody clicks into an empty result.
 - **Roving tabindex.** The calendar has over 1,000 buttons, but Tab stops once and arrow keys move inside, as in a spreadsheet.
+
+## Booking
+- **Check-then-act is a race.** "Is it free? Then book it" fails when two people do it at once. We save first and let the database refuse.
+- **Atomicity.** The guest and all their stays are one SQL statement, so a booking can't be half made.
+- **Never trust the client.** The browser sends sites and dates, not prices. The same rules run in the browser to help, and in the API to decide.
+- **409 Conflict** means "fine request, but the situation changed", and 400 means "this request breaks the rules". The cart reacts differently to each.
+- **Data you never collect can't leak.** The card inputs aren't bound to any variable, so no code has the number.

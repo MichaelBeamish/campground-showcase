@@ -1,16 +1,10 @@
 /** The guest's search (dates and camper length), kept in the page address so it can be shared or reloaded. */
 import type { LocationQuery } from 'vue-router'
-import { addDays, nextFriday } from '../shared/dates'
+import { addDays, isDate, nextFriday } from '../shared/dates'
 
 export type Search = { arrive: string; depart: string; length: number | null }
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/
 const DEFAULT_NIGHTS = 2
-
-/** A real calendar date: 2027-02-30 has the right shape but doesn't exist. */
-function isDate(text: string): boolean {
-  return DATE.test(text) && !Number.isNaN(Date.parse(text)) && addDays(text, 0) === text
-}
 
 /** Reads a search from the address. Anything missing or invalid falls back to next weekend. */
 export function readSearch(query: LocationQuery, today: string): Search {

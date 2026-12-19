@@ -6,6 +6,8 @@ export const router = createRouter({
   routes: [
     { path: '/', component: GuestHome },
     { path: '/sites', component: () => import('./pages/GuestSites.vue') },
+    { path: '/cart', component: () => import('./pages/GuestCart.vue') },
+    { path: '/booked', component: () => import('./pages/GuestBooked.vue') },
     // Loaded on demand, so guests never download the host pages.
     { path: '/host', component: () => import('./pages/HostToday.vue') },
     { path: '/:rest(.*)*', redirect: '/' },

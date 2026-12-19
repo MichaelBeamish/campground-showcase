@@ -15,8 +15,8 @@ const groups = computed(() => filterChoices(SITES, props.candidates, props.filte
 const count = computed(() => countFilters(props.filters))
 const rates = [...new Set(SITES.map((site) => site.rate))].sort((a, b) => a - b)
 
-/** Phones tuck the filters away so the map stays in view. */
-const open = ref(false)
+/** Narrow screens tuck the filters away, unless the guest arrives with some on, as from the home page's area cards. */
+const open = ref(countFilters(props.filters) > 0)
 const panelId = useId()
 
 function setMaxRate(event: Event) {

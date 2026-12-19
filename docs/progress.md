@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-18 — Task #5: cart, checkout, confirmation
+- Cart and checkout share one page: several sites, each with its own dates, filled in with a made-up guest.
+- The API prices every stay itself and saves a booking as one statement. If one site was just taken, nothing is booked (tested).
+- Card details stay in their own inputs; nothing reads them. Confirmation shows the email a guest would get.
+- Code review found three bugs, fixed: a failed page load after booking looked like a failed booking, two open tabs overwrote each
+  other's cart, and dates nobody can book still counted sites as open.
+- Owner's decisions: no taxes or fees, no Playwright, and no live site update yet.
+- Owner's ideas added: home page area cards open the map filtered to that area; campers are now white and tent doors black,
+  so neither blends into the sand.
+
 ## 2026-12-18 — Task #4: search, filters, browse by date
 - Dates, camper length and filters work on the map and list together, with a count on every choice.
 - New Calendar view (the owner's idea): sites × days, for sites that suit the guest whatever the dates. Two taps pick a stay. An empty
