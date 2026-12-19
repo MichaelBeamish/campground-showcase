@@ -8,6 +8,7 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | File | What it does |
 |---|---|
 | `campground/details.ts` | `CAMPGROUND`: name, contact details, check-in times, directions, home page text |
+| `campground/pages.ts` | `INFO_PAGES`: Amenities, Things to Do, Rules & FAQ |
 | `campground/areas.ts` | `KINDS` (RV, tent...), `AREAS` with their sites, and `SITES`, the flat list |
 | `campground/images.ts` | `IMAGES` and `AREA_IMAGES`: every picture, by where it's used |
 | `campground/theme.css` | Every color, font and corner size, for pages and drawings |
@@ -17,9 +18,9 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `shared/booking.ts` | The booking rules and prices, used by the cart and the API: `checkBooking`, `datesProblem`, `stayTotal` |
 | `shared/reservation.ts` | The `Reservation` type, for the host; what can be done with one (`actionsFor`) and what that changes (`applyAction`) |
 | `shared/picture.ts` | The `Picture` type: a drawing or an image file |
-| `src/main.ts` | Entry: sets the page title, mounts the app |
+| `src/main.ts` | Entry: sets the tab icon, mounts the app |
 | `src/App.vue` | The shell: the guest/host switch, then header, page and footer |
-| `src/router.ts` | Page addresses; `/sites` and `/host` load on demand; unknown addresses go home |
+| `src/router.ts` | Page addresses and titles, and moving focus to a new page; `/sites` and `/host` load on demand; unknown addresses go home |
 | `src/style.css` | Tailwind, base styles, and shared pieces: buttons, cards, fields, page width |
 | `src/api.ts` | Calls the API; sets up the visitor's demo copy first |
 | `src/cart.ts` | The cart, kept in this browser: `cart`, `addToCart`, `removeFromCart`, `inCart` |
@@ -30,7 +31,7 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `src/hostSearch.ts` | Finding stays and guests, and the host's word for each status |
 | `src/reservations.ts` | The host's reservations, shared by the host pages; `act` checks in, checks out or cancels |
 | `src/search.ts` | The guest's search, read from and written to the page address |
-| `src/components/GuestHeader.vue` | Logo and guest menu |
+| `src/components/GuestHeader.vue` | Logo and guest menu, folded behind a button on small screens |
 | `src/components/GuestFooter.vue` | Contact details and the "this is a demo" note |
 | `src/components/SearchBox.vue` | Dates and camper length form |
 | `src/components/FilterBar.vue` | Filter buttons with counts, and the price limit |
@@ -45,6 +46,9 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `src/components/EmailPreview.vue` | The confirmation email, shown instead of sent |
 | `src/components/SitePicture.vue` | Shows a `Picture`, as a drawing or an image |
 | `src/pages/GuestHome.vue` | Guest home page |
+| `src/pages/GuestInfo.vue` | Any page from `campground/pages.ts` |
+| `src/pages/GuestRates.vue` | Prices per area, worked out from the sites |
+| `src/pages/GuestContact.vue` | Phone, email, address, directions |
 | `src/pages/GuestSites.vue` | Sites & Map: ties together search, filters, map, list, calendar and details |
 | `src/pages/GuestCart.vue` | Cart and checkout on one page |
 | `src/pages/GuestBooked.vue` | Confirmation, with the email preview |
@@ -75,6 +79,7 @@ Config: `cloudflare.config.ts` (hosting), `vite.config.ts` (app + API), `vitest.
 | Name, contact details, home page text | `campground/details.ts` |
 | The whole look: colors, fonts, corners | `campground/theme.css` |
 | A picture or the logo, including swapping a drawing for a photo | `campground/images.ts` |
+| The words on Amenities, Things to Do, Rules & FAQ, or another page like them | `campground/pages.ts` |
 | Sites, rates, hookups, or a new kind such as cabins | `campground/areas.ts` |
 | The map | `campground/art/map.svg`, then each site's `x`, `y`, `turn` in `campground/areas.ts` |
 | Buttons, cards and fields everywhere | `src/style.css` |

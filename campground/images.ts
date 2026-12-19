@@ -17,6 +17,8 @@ export const IMAGES = {
   logo: { svg: logo, alt: '' },
   hero: { svg: hero, alt: '' },
   map: { svg: map, alt: '' },
+  /** Beside the directions. */
+  arrival: { svg: cove, alt: '' },
 } satisfies Record<string, Picture>
 
 /** One picture per area, keyed by the area's `id` in areas.ts. */

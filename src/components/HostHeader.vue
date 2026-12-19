@@ -29,8 +29,8 @@ const LINKS = [
           v-for="link in LINKS"
           :key="link.to"
           :to="link.to"
-          class="flex min-h-11 items-center rounded-control px-2 font-medium max-sm:text-sm sm:px-3 hover:bg-page"
-          exact-active-class="text-primary underline decoration-accent decoration-3 underline-offset-8"
+          class="menu-link max-sm:text-sm sm:px-3"
+          exact-active-class="menu-link-current"
         >
           {{ link.label }}
         </RouterLink>

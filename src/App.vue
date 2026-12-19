@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import GuestFooter from './components/GuestFooter.vue'
 import GuestHeader from './components/GuestHeader.vue'
+import { focusPage } from './router'
 
 const route = useRoute()
 const isHost = computed(() => route.path.startsWith('/host'))
@@ -15,6 +16,13 @@ const VIEWS = [
 
 <template>
   <div class="flex min-h-dvh flex-col">
+    <button
+      type="button"
+      class="btn-accent fixed top-2 left-2 z-50 not-focus:sr-only"
+      @click="focusPage"
+    >
+      Skip to content
+    </button>
     <nav aria-label="Demo view" class="flex justify-center gap-2 bg-primary-strong p-2">
       <RouterLink
         v-for="view in VIEWS"

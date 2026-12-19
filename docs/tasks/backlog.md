@@ -11,7 +11,9 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 | 5 | Cart, mock checkout, confirmation with email preview | done |
 | 6 | Host: Today, Calendar, Map | done |
 | 7 | Host: Reservations, Guests, actions | done |
-| 8 | Remaining guest pages; phone, accessibility and speed pass; README; portfolio link | todo |
+| 8 | Remaining guest pages; phone, accessibility and speed pass; README | done |
+| 9 | Update the live site (Neon `production`, the database secret, deploy) | todo |
+| 10 | Portfolio card, in the portfolio's own repo | todo |
 
 ### 1. Setup
 - **Accept:** `pnpm dev` runs the site and API together; both views open from the top bar; the five checks pass locally
@@ -49,7 +51,7 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
   Each booking keeps the details as typed, and the Guests page groups them by email.
 
 ### 8. Finish *(rough)*
-- **Accept:** all guest pages written; keyboard and phone pass on every page; README with screenshots; portfolio card.
+- **Accept:** all guest pages written; keyboard and phone pass on every page; README with screenshots.
 
 ## Ideas for later
 A proper logo and richer images ·
