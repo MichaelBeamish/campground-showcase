@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+
+/* Placeholder look. The real colors and fonts are chosen in task #2. */
+@theme {
+  --color-forest: #1f3d2f;
+  --color-cream: #faf6ee;
+}
