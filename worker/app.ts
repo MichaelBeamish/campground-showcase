@@ -1,6 +1,8 @@
-import { asc, and, eq } from 'drizzle-orm'
+import { and, asc, eq, gt, ne } from 'drizzle-orm'
 import { Hono } from 'hono'
 import { getCookie, setCookie } from 'hono/cookie'
+import { CAMPGROUND } from '../campground/details'
+import { dateIn } from '../shared/dates'
 import type { Database } from './db/connect'
 import { guests, reservations } from './db/schema'
 import { createDemo, DEMO, demoExists } from './demo'
@@ -55,6 +57,25 @@ export function createApp<B extends object>(
     }
     c.set('demoId', id)
     await next()
+  })
+
+  /** Taken nights from today on. Guests see this, so it must never say who is staying. */
+  app.get('/api/booked', async (c) => {
+    const rows = await c.var.db
+      .select({
+        siteId: reservations.siteId,
+        arrive: reservations.arrive,
+        depart: reservations.depart,
+      })
+      .from(reservations)
+      .where(
+        and(
+          eq(reservations.demoId, c.var.demoId),
+          ne(reservations.status, 'cancelled'),
+          gt(reservations.depart, dateIn(CAMPGROUND.timeZone)),
+        ),
+      )
+    return c.json(rows)
   })
 
   app.get('/api/reservations', async (c) => {

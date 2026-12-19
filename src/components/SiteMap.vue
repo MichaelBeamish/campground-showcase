@@ -12,7 +12,8 @@ const ZOOM = { min: 1, max: 4, step: 0.5, phoneStart: 3, phoneBelow: 640 }
 const props = defineProps<{
   sites: Site[]
   selectedId: string | null
-  fits: (site: Site) => boolean
+  /** Why a site can't be had for this search, or null if it can. */
+  problem: (site: Site) => string | null
 }>()
 const emit = defineEmits<{ select: [id: string] }>()
 
@@ -38,8 +39,8 @@ async function setZoom(next: number) {
 const percent = (part: number, whole: number) => `${(part / whole) * 100}%`
 
 function describe(site: Site) {
-  const fit = props.fits(site) ? '' : ", doesn't fit your camper"
-  return `Site ${site.id}, ${site.areaName}, $${site.rate} a night${fit}`
+  const problem = props.problem(site)
+  return `Site ${site.id}, ${site.areaName}, $${site.rate} a night, ${problem ?? 'open'}`
 }
 </script>
 
@@ -75,9 +76,9 @@ function describe(site: Site) {
             :class="
               site.id === selectedId
                 ? 'border-on-accent bg-accent'
-                : fits(site)
+                : !problem(site)
                   ? 'border-on-primary bg-primary group-hover:bg-primary-strong'
-                  : 'border-line bg-card opacity-70'
+                  : 'border-map-taken-edge bg-map-taken'
             "
             :style="{ rotate: `${site.turn}deg` }"
           />
@@ -86,9 +87,9 @@ function describe(site: Site) {
             :class="
               site.id === selectedId
                 ? 'text-on-accent'
-                : fits(site)
+                : !problem(site)
                   ? 'text-on-primary'
-                  : 'text-ink-soft'
+                  : 'text-ink'
             "
             >{{ site.id }}</span
           >

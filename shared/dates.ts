@@ -21,3 +21,13 @@ export function nextFriday(dateText: string): string {
   const weekday = new Date(`${dateText}T00:00:00Z`).getUTCDay()
   return addDays(dateText, (5 - weekday + 7) % 7 || 7)
 }
+
+/** For people: "Fri, Dec 25". */
+export function formatDay(dateText: string): string {
+  return new Date(`${dateText}T00:00:00Z`).toLocaleDateString('en-US', {
+    timeZone: 'UTC',
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  })
+}

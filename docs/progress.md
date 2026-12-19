@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-12-18 — Task #4: search, filters, browse by date
+- Dates, camper length and filters work on the map and list together, with a count on every choice.
+- New Calendar view (the owner's idea): sites × days, for sites that suit the guest whatever the dates. Two taps pick a stay. An empty
+  search leads there.
+- After the owner's review: a checkbox hides sites booked on the chosen dates, the dates are marked along the top, open nights stand
+  out, and an unavailable site says so at the top of its details.
+- `GET /api/booked` gives guests the taken nights and nothing about who took them (tested).
+- Verified: 51 tests; in a browser at 1280 and 375 px: filtering, picking a 3-night stay that ends the day the next guest
+  arrives, arrow keys on the calendar, a fully booked search, and a camper too long for every site.
+- Code review found four bugs in the new screens, each reproduced in a browser and then fixed: a half-picked stay surviving a new search,
+  filters wiping unsaved search text, arrow keys jumping after a pick, and "See open dates" on sites the calendar doesn't list.
+- Learned: the local preview server can get stuck after switching branches and show a blank page. Restarting it fixes that.
+
 ## 2026-12-18 — Task #3 done: database, sample data, private demo copies
 - Neon project linked (Postgres 18, US East). Local work uses a lasting `dev` branch; `production` is still empty.
 - 60 invented guests and about 160 stays per copy, with arrivals, departures and free sites every day.

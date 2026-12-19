@@ -10,10 +10,10 @@ const emit = defineEmits<{ search: [search: Search] }>()
 const today = dateIn(CAMPGROUND.timeZone)
 const form = reactive({ ...props.search, length: props.search.length ?? ('' as number | '') })
 
-// The address can change under the form, for example with the Back button.
-watch(
-  () => props.search,
-  (search) => Object.assign(form, search, { length: search.length ?? '' }),
+// The address can change under the form, for example with the Back button. Watching the values, not the object,
+// keeps what the guest has typed when only a filter or the view changes.
+watch([() => props.search.arrive, () => props.search.depart, () => props.search.length], () =>
+  Object.assign(form, props.search, { length: props.search.length ?? '' }),
 )
 // Moving the arrival past the departure pushes the departure along.
 watch(
