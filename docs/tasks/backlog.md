@@ -12,7 +12,7 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 | 6 | Host: Today, Calendar, Map | done |
 | 7 | Host: Reservations, Guests, actions | done |
 | 8 | Remaining guest pages; phone, accessibility and speed pass; README | done |
-| 9 | Update the live site (Neon `production`, the database secret, deploy) | todo |
+| 9 | Update the live site (Neon `production`, the database secret, deploy) | done |
 | 10 | Portfolio card, in the portfolio's own repo | todo |
 
 ### 1. Setup
