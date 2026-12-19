@@ -2,13 +2,13 @@
 import { computed } from 'vue'
 import { formatDay, nightsBetween } from '../../shared/dates'
 import type { Site } from '../../shared/sites'
+import type { SiteStatus } from './SiteMap.vue'
 
 const props = defineProps<{
   site: Site
   arrive: string
   depart: string
-  /** Why this site can't be had for this search, if it can't. */
-  problem: string | null
+  status: SiteStatus
   /** Whether the calendar would help: the site suits the guest, just not on these dates. */
   otherDates: boolean
   /** Already in the guest's cart for some of these nights. */
@@ -39,10 +39,11 @@ const facts = computed(() => {
       <button type="button" class="btn-quiet px-3!" @click="$emit('close')">Close</button>
     </div>
     <div
-      v-if="problem"
-      class="mt-3 flex flex-wrap items-center justify-between gap-x-4 rounded-control border-2 border-map-taken-edge bg-notice px-3 py-2"
+      v-if="status.look !== 'open'"
+      class="mt-3 flex flex-wrap items-center justify-between gap-x-4 rounded-control border-2 px-3 py-2"
+      :class="status.look === 'booked' ? 'border-map-taken-edge bg-notice' : 'border-line bg-page'"
     >
-      <p class="font-bold">{{ problem }}</p>
+      <p class="font-bold">{{ status.label }}</p>
       <button
         v-if="otherDates"
         type="button"
@@ -52,7 +53,7 @@ const facts = computed(() => {
         See open dates
       </button>
     </div>
-    <p v-if="problem" class="mt-2 text-ink-soft">${{ site.rate }} a night</p>
+    <p v-if="status.look !== 'open'" class="mt-2 text-ink-soft">${{ site.rate }} a night</p>
     <template v-else>
       <p class="mt-2">
         <strong class="text-lg">${{ site.rate * nights }}</strong>
@@ -67,7 +68,7 @@ const facts = computed(() => {
         <dd class="font-semibold first-letter:uppercase">{{ fact.value }}</dd>
       </div>
     </dl>
-    <template v-if="!problem">
+    <template v-if="status.look === 'open'">
       <RouterLink v-if="inCart" to="/cart" class="btn-primary mt-4 w-full"
         >In your cart. Check out</RouterLink
       >
