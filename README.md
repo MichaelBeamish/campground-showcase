@@ -3,6 +3,8 @@
 A demo website and booking system for a made-up campground, shown from both sides: what guests see, and what the
 campground host sees.
 
+**Live demo:** https://lantern-cove.mikebeamish.workers.dev
+
 **Status:** early setup. The plan is in [docs/tasks/backlog.md](docs/tasks/backlog.md).
 
 ## Run it

@@ -4,7 +4,7 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 
 | # | Task | Status |
 |---|---|---|
-| 1 | Setup: docs, skills, bare app + API, CI, first deploy | in-progress |
+| 1 | Setup: docs, skills, bare app + API, CI, first deploy | done |
 | 2 | Visual design: Home and the site map | todo |
 | 3 | Database, seed data, private demo copies | todo |
 | 4 | Search, filters, site details | todo |

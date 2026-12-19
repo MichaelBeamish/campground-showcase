@@ -64,6 +64,7 @@ Requires Node >= 22.12 and pnpm (version pinned in `package.json`).
 | `pnpm dev` | Site and API together, with hot reload (http://localhost:5173) |
 | `pnpm build` | Type-check, then production build to `.cloudflare/output/` |
 | `pnpm preview` | Run the production build locally |
+| `pnpm exec cf deploy` | Build and publish the live site, by hand, only with the owner's OK |
 | `pnpm test` | Unit tests once (Vitest) |
 | `pnpm typecheck` | Type-check app, API and config |
 | `pnpm lint` | ESLint |
