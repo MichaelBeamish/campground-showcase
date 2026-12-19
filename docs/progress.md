@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 2026-12-18 — Fix: map colors confused "booked" with "filtered out"
+- Found by the owner. Booked sites keep the red edge; sites the guest's own search rules out are now faded, with a key under the map.
+  A site that is both is faded with a red edge. Choosing a selected site again closes it.
+
 ## 2026-12-18 — Task #5: cart, checkout, confirmation
 - Cart and checkout share one page: several sites, each with its own dates, filled in with a made-up guest.
 - The API prices every stay itself and saves a booking as one statement. If one site was just taken, nothing is booked (tested).

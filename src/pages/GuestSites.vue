@@ -13,7 +13,7 @@ import FilterBar from '../components/FilterBar.vue'
 import SearchBox from '../components/SearchBox.vue'
 import SiteCalendar from '../components/SiteCalendar.vue'
 import SiteDetails from '../components/SiteDetails.vue'
-import SiteMap from '../components/SiteMap.vue'
+import SiteMap, { type SiteStatus } from '../components/SiteMap.vue'
 import {
   countFilters,
   matchesFilters,
@@ -82,13 +82,23 @@ const onlyOpen = ref(false)
 const calendarSites = computed(() =>
   onlyOpen.value && results.value.length ? results.value : suitable.value,
 )
-const resultIds = computed(() => new Set(results.value.map((site) => site.id)))
 
-function problem(site: Site): string | null {
-  if (!fits(site)) return site.maxLength ? 'Too short for your camper' : "Doesn't take campers"
-  if (wrongDates.value) return wrongDates.value
-  if (!open(site)) return 'Booked on these dates'
-  return resultIds.value.has(site.id) ? null : "Doesn't match your filters"
+/** What a site is to this guest. "Booked" is only for sites that would suit them: the rest they ruled out themselves. */
+function status(site: Site): SiteStatus {
+  const other = (label: string): SiteStatus => ({ look: 'other', label })
+  if (!fits(site)) {
+    const label = site.maxLength ? 'Too short for your camper' : "Doesn't take campers"
+    return { look: open(site) || wrongDates.value ? 'other' : 'otherBooked', label }
+  }
+  if (wrongDates.value) return other(wrongDates.value)
+  if (!matchesFilters(site, filters.value)) {
+    return open(site)
+      ? other("Open, but doesn't match your filters")
+      : { look: 'otherBooked', label: "Booked, and doesn't match your filters" }
+  }
+  return open(site)
+    ? { look: 'open', label: 'open' }
+    : { look: 'booked', label: 'Booked on these dates' }
 }
 
 const groups = computed(() =>
@@ -126,9 +136,10 @@ function choose(next: Pick) {
   go({ search: { ...search.value, arrive: next.arrive, depart: next.depart } })
 }
 
+/** Choosing the same site again closes it. */
 function select(id: string | null) {
   started.value = null
-  selectedId.value = id
+  selectedId.value = id === selectedId.value ? null : id
 }
 
 /** From a booked site's details: that site must be on the calendar, even if booked ones were hidden. */
@@ -242,7 +253,7 @@ function seeOpenDates() {
         v-else-if="view !== 'calendar'"
         :sites="SITES"
         :selected-id="selectedId"
-        :problem="problem"
+        :status="status"
         class="min-w-0 lg:sticky lg:top-4 lg:block"
         :class="view === 'list' ? 'hidden' : ''"
         @select="select"
@@ -253,7 +264,7 @@ function seeOpenDates() {
           :site="selected"
           :arrive="search.arrive"
           :depart="search.depart"
-          :problem="problem(selected)"
+          :status="status(selected)"
           :other-dates="view !== 'calendar' && suitable.includes(selected)"
           class="max-lg:fixed max-lg:inset-x-2 max-lg:bottom-2 max-lg:z-30 lg:mb-6"
           :in-cart="inCart(selected.id, search.arrive, search.depart)"
