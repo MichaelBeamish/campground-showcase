@@ -8,7 +8,7 @@ import { createApp } from './app'
 import type { Database } from './db/connect'
 import { demos, guests, reservations } from './db/schema'
 import { openTestDatabase } from './db/testDatabase'
-import { createDemo, demoExists, removeOldDemos } from './demo'
+import { catchUp, createDemo, demoExists, removeOldDemos } from './demo'
 
 let db: Database
 const noLimit = () => ({ limit: async () => ({ success: true }) })
@@ -163,6 +163,113 @@ describe('booking', () => {
     const nonsense = { method: 'POST', headers: { cookie }, body: 'nonsense' }
     expect((await app.request('/api/bookings', nonsense)).status).toBe(400)
     expect((await book('', [stay(site!.id)])).status).toBe(401)
+  })
+})
+
+describe('host actions', () => {
+  const today = dateIn(CAMPGROUND.timeZone)
+  type Row = { id: string; siteId: string; arrive: string; depart: string; status: string }
+  let cookie: string
+  let demoId: string
+  let guestId: string
+  let next = 0
+
+  beforeAll(async () => {
+    cookie = await visit()
+    demoId = cookie.split('=')[1]!
+    guestId = (await db.select().from(guests).where(eq(guests.demoId, demoId)))[0]!.id
+    await db.delete(reservations).where(eq(reservations.demoId, demoId))
+  })
+
+  /** Puts a stay on a site of its own. Days count from today. */
+  async function add(from: number, to: number, status: 'booked' | 'checked-in' = 'booked') {
+    const id = crypto.randomUUID()
+    const siteId = SITES[next++]!.id
+    const dates = { arrive: addDays(today, from), depart: addDays(today, to) }
+    await db
+      .insert(reservations)
+      .values({ demoId, id, code: 'TEST', guestId, siteId, total: 1, status, ...dates })
+    return { id, siteId }
+  }
+  const act = (id: string, action: string, as = cookie) =>
+    app.request(`/api/reservations/${id}/${action}`, { method: 'POST', headers: { cookie: as } })
+  const find = async (id: string) =>
+    ((await (await get('/api/reservations', cookie)).json()) as Row[]).find((row) => row.id === id)!
+  const taken = async (siteId: string) =>
+    ((await (await get('/api/booked', cookie)).json()) as Row[]).filter(
+      (row) => row.siteId === siteId,
+    )
+
+  it('checks a guest in, and out early, which frees the nights that are left', async () => {
+    const { id, siteId } = await add(-2, 4)
+    expect((await act(id, 'check-in')).status).toBe(200)
+    expect(await (await act(id, 'check-out')).json()).toEqual({
+      status: 'checked-out',
+      depart: today,
+    })
+    expect(await taken(siteId)).toEqual([])
+  })
+
+  it('frees the site when a stay is cancelled', async () => {
+    const { id, siteId } = await add(5, 8)
+    expect(await taken(siteId)).toHaveLength(1)
+    expect((await act(id, 'cancel')).status).toBe(200)
+    expect(await taken(siteId)).toEqual([])
+  })
+
+  it('refuses what makes no sense', async () => {
+    const { id } = await add(5, 8)
+    for (const action of ['check-in', 'check-out', 'delete']) {
+      expect((await act(id, action)).status).toBe(409)
+    }
+    expect((await find(id)).status).toBe('booked')
+    expect((await act('nonsense', 'cancel')).status).toBe(404)
+  })
+
+  it("can't touch another visitor's reservations", async () => {
+    const { id } = await add(5, 8)
+    expect((await act(id, 'cancel', await visit())).status).toBe(404)
+    expect((await find(id)).status).toBe('booked')
+  })
+})
+
+describe('a copy opened again days later', () => {
+  it('moves sample guests along, leaves two examples, and never touches the visitor’s own stays', async () => {
+    const demoId = await createDemo(db)
+    const now = addDays(dateIn(CAMPGROUND.timeZone), 4)
+    const all = () => db.select().from(reservations).where(eq(reservations.demoId, demoId))
+    const [guest] = await db.select().from(guests).where(eq(guests.demoId, demoId))
+    const own = crypto.randomUUID()
+    await db
+      .delete(reservations)
+      .where(and(eq(reservations.demoId, demoId), eq(reservations.siteId, 'T1')))
+    await db.insert(reservations).values({
+      demoId,
+      id: own,
+      code: 'MINE',
+      guestId: guest!.id,
+      siteId: 'T1',
+      total: 1,
+      arrive: addDays(now, -3),
+      depart: addDays(now, -2),
+    })
+
+    const overdue = (rows: Awaited<ReturnType<typeof all>>) =>
+      rows.filter(
+        (row) =>
+          row.id !== own &&
+          ((row.status === 'booked' && row.arrive < now) ||
+            (row.status === 'checked-in' && row.depart < now)),
+      )
+    expect(overdue(await all()).length).toBeGreaterThan(5)
+    await catchUp(db, demoId, now)
+    const after = await all()
+    expect(overdue(after).length).toBeLessThanOrEqual(2)
+    expect(after.find((row) => row.id === own)!.status).toBe('booked')
+
+    await catchUp(db, demoId, now) // a second visit the same day changes nothing
+    const status = (rows: typeof after) => rows.map((row) => `${row.id} ${row.status}`).sort()
+    expect(status(await all())).toEqual(status(after))
   })
 })
 

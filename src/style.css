@@ -26,6 +26,7 @@
 @layer components {
   .btn-accent,
   .btn-primary,
+  .btn-danger,
   .btn-quiet {
     @apply inline-flex min-h-11 items-center justify-center rounded-control px-5 py-2.5 font-semibold transition-colors motion-reduce:transition-none;
   }
@@ -34,6 +35,9 @@
   }
   .btn-primary {
     @apply bg-primary text-on-primary hover:bg-primary-strong;
+  }
+  .btn-danger {
+    @apply bg-danger text-on-primary hover:bg-danger/85;
   }
   .btn-quiet {
     @apply border border-line bg-card text-ink hover:bg-page;

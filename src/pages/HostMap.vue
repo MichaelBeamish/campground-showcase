@@ -2,7 +2,6 @@
 import { computed, ref } from 'vue'
 import { SITES } from '../../campground/areas'
 import { formatDay } from '../../shared/dates'
-import type { Reservation } from '../../shared/reservation'
 import type { Site } from '../../shared/sites'
 import ReservationDetails from '../components/ReservationDetails.vue'
 import SiteMap, { type Look, type SiteStatus } from '../components/SiteMap.vue'
@@ -47,12 +46,13 @@ function setDay(event: Event) {
 const siteId = ref<string | null>(null)
 const site = computed(() => SITES.find((site) => site.id === siteId.value))
 function selectSite(id: string) {
-  stay.value = null
+  stayId.value = null
   siteId.value = id === siteId.value ? null : id
 }
 
 /** Opened from the site's list. Closing it goes back to the site. */
-const stay = ref<Reservation | null>(null)
+const stayId = ref<string | null>(null)
+const stay = computed(() => reservations.value.find((stay) => stay.id === stayId.value))
 const people = computed(() => {
   if (!site.value) return []
   const { overdue, leaving, tonight, next } = days.value.get(site.value.id)!
@@ -88,7 +88,7 @@ const people = computed(() => {
         :status="status"
         @select="selectSite"
       />
-      <ReservationDetails v-if="stay" :stay="stay" @close="stay = null" />
+      <ReservationDetails v-if="stay" :stay="stay" @close="stayId = null" />
       <section
         v-else-if="site"
         class="card side-panel border-2 border-accent p-4"
@@ -107,7 +107,7 @@ const people = computed(() => {
             <button
               type="button"
               class="w-full rounded-control border border-line bg-card px-3 py-2 text-left hover:bg-page"
-              @click="stay = person.stay"
+              @click="stayId = person.stay.id"
             >
               <span class="block text-sm text-ink-soft">{{ person.label }}</span>
               <strong class="block break-words">{{ person.stay.guestName }}</strong>

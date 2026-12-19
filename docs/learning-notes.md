@@ -46,3 +46,9 @@
   The alternative, one component with an `isHost` switch, grows a new `if` with every feature.
 - **Nested routes.** `/host` has a layout route that loads the data once. Its child pages can assume it is there.
 - **Overdue is worked out, not stored.** It follows from the status, the dates and today, so it can't go stale.
+
+## Host actions
+- **State machine.** `actionsFor` says which moves are allowed from each status. The buttons and the API both ask it, so they can't disagree.
+- **Optimistic locking.** The update only applies if the status is still the one we read. If two tabs act at once, the second gets a 409.
+- **Snapshot or reference?** Each booking keeps the guest's details as they were typed. Grouping by email happens when showing them, so a
+  stranger typing someone's email can't change that person's earlier records.

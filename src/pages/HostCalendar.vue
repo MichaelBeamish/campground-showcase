@@ -7,12 +7,13 @@ import { CALENDAR } from '../calendarDays'
 import CalendarGrid from '../components/CalendarGrid.vue'
 import ReservationDetails from '../components/ReservationDetails.vue'
 import { isOverdue } from '../hostDay'
+import { STATUS_LABELS } from '../hostSearch'
 import { reservations, today } from '../reservations'
 
 const BARS = {
-  booked: { label: 'Coming', class: 'border-coming bg-coming text-on-primary' },
-  here: { label: 'Here now', class: 'border-primary bg-primary text-on-primary' },
-  left: { label: 'Left', class: 'border-line bg-line text-ink' },
+  booked: { label: STATUS_LABELS.booked, class: 'border-coming bg-coming text-on-primary' },
+  here: { label: STATUS_LABELS['checked-in'], class: 'border-primary bg-primary text-on-primary' },
+  left: { label: STATUS_LABELS['checked-out'], class: 'border-line bg-line text-ink' },
   overdue: { label: 'Overdue', class: 'border-map-taken-edge bg-notice text-ink' },
 }
 

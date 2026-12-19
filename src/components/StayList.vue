@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nightsBetween } from '../../shared/dates'
 import type { Reservation } from '../../shared/reservation'
+import { STATUS_LABELS } from '../hostSearch'
 
 defineProps<{
   title: string
@@ -10,6 +11,7 @@ defineProps<{
   selectedId: string | null
   /** A short extra note for each stay, such as when it was due. */
   note?: (stay: Reservation) => string
+  showStatus?: boolean
 }>()
 defineEmits<{ select: [id: string] }>()
 
@@ -35,10 +37,11 @@ const nights = (stay: Reservation) => nightsBetween(stay.arrive, stay.depart)
           <span class="min-w-0">
             <span class="block font-semibold break-words">{{ stay.guestName }}</span>
             <span class="block text-sm" :class="stay.id === selectedId ? '' : 'text-ink-soft'">
+              <template v-if="showStatus">{{ STATUS_LABELS[stay.status] }} · </template>
               {{ nights(stay) }} {{ nights(stay) === 1 ? 'night' : 'nights' }} ·
               {{ stay.camperLength ? `${stay.camperLength} ft camper` : 'tent' }}
-              <strong v-if="note" class="text-ink"> · {{ note(stay) }}</strong>
             </span>
+            <span v-if="note?.(stay)" class="block text-sm font-semibold">{{ note(stay) }}</span>
           </span>
         </button>
         <a

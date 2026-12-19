@@ -5,11 +5,11 @@ import { SITES } from '../campground/areas'
 import { CAMPGROUND } from '../campground/details'
 import { checkBooking, type Confirmation } from '../shared/booking'
 import { dateIn } from '../shared/dates'
-import type { Reservation } from '../shared/reservation'
+import { actionsFor, applyAction, type Reservation } from '../shared/reservation'
 import { saveBooking } from './booking'
 import type { Database } from './db/connect'
 import { guests, reservations } from './db/schema'
-import { createDemo, DEMO, demoExists } from './demo'
+import { catchUp, createDemo, DEMO, demoExists } from './demo'
 
 const COOKIE = 'demo'
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
@@ -36,6 +36,7 @@ export function createApp<B extends object>(
   app.post('/api/demo', async (c) => {
     const current = getCookie(c, COOKIE)
     if (current && UUID.test(current) && (await demoExists(c.var.db, current))) {
+      await catchUp(c.var.db, current, dateIn(CAMPGROUND.timeZone))
       return c.json({ created: false })
     }
     // Cloudflare sets this header itself, so a visitor can't fake it.
@@ -121,6 +122,28 @@ export function createApp<B extends object>(
       .where(eq(reservations.demoId, c.var.demoId))
       .orderBy(asc(reservations.arrive), asc(reservations.siteId))
     return c.json(rows)
+  })
+
+  /** The host checks a guest in or out, or cancels. */
+  app.post('/api/reservations/:id/:action', async (c) => {
+    const { id, action } = c.req.param()
+    if (!UUID.test(id)) return c.json({ error: 'not-found' }, 404)
+    const own = and(eq(reservations.demoId, c.var.demoId), eq(reservations.id, id))
+    const [stay] = await c.var.db.select().from(reservations).where(own)
+    if (!stay) return c.json({ error: 'not-found' }, 404)
+
+    const today = dateIn(CAMPGROUND.timeZone)
+    const allowed = actionsFor(stay, today).find((item) => item === action)
+    const changed =
+      allowed &&
+      (await c.var.db
+        .update(reservations)
+        .set(applyAction(stay, allowed, today))
+        // Only if nobody changed it since we looked, for example in another tab.
+        .where(and(own, eq(reservations.status, stay.status)))
+        .returning({ status: reservations.status, depart: reservations.depart }))
+    if (!changed?.length) return c.json({ error: 'not-allowed' }, 409)
+    return c.json(changed[0]!)
   })
 
   return app
