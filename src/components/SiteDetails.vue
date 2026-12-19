@@ -1,9 +1,20 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { formatDay, nightsBetween } from '../../shared/dates'
 import type { Site } from '../../shared/sites'
 
-const props = defineProps<{ site: Site; fits: boolean }>()
-defineEmits<{ close: [] }>()
+const props = defineProps<{
+  site: Site
+  arrive: string
+  depart: string
+  /** Why this site can't be had for this search, if it can't. */
+  problem: string | null
+  /** Whether the calendar would help: the site suits the guest, just not on these dates. */
+  otherDates: boolean
+}>()
+defineEmits<{ close: []; calendar: [] }>()
+
+const nights = computed(() => nightsBetween(props.arrive, props.depart))
 
 const facts = computed(() => {
   const { site } = props
@@ -25,17 +36,34 @@ const facts = computed(() => {
       </div>
       <button type="button" class="btn-quiet px-3!" @click="$emit('close')">Close</button>
     </div>
-    <p class="mt-2">
-      <strong class="text-lg">${{ site.rate }}</strong> a night
-    </p>
+    <div
+      v-if="problem"
+      class="mt-3 flex flex-wrap items-center justify-between gap-x-4 rounded-control border-2 border-map-taken-edge bg-notice px-3 py-2"
+    >
+      <p class="font-bold">{{ problem }}</p>
+      <button
+        v-if="otherDates"
+        type="button"
+        class="min-h-8 text-sm font-semibold underline underline-offset-4"
+        @click="$emit('calendar')"
+      >
+        See open dates
+      </button>
+    </div>
+    <p v-if="problem" class="mt-2 text-ink-soft">${{ site.rate }} a night</p>
+    <template v-else>
+      <p class="mt-2">
+        <strong class="text-lg">${{ site.rate * nights }}</strong>
+        for {{ nights }} {{ nights === 1 ? 'night' : 'nights' }}
+        <span class="text-ink-soft">(${{ site.rate }} a night)</span>
+      </p>
+      <p class="text-sm">{{ formatDay(arrive) }} to {{ formatDay(depart) }}</p>
+    </template>
     <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
       <div v-for="fact in facts" :key="fact.label">
         <dt class="text-ink-soft">{{ fact.label }}</dt>
         <dd class="font-semibold first-letter:uppercase">{{ fact.value }}</dd>
       </div>
     </dl>
-    <p v-if="!fits" class="mt-3 rounded-control bg-page p-3 text-sm font-semibold">
-      Your camper won't fit on this site.
-    </p>
   </section>
 </template>

@@ -74,6 +74,20 @@ describe('API', () => {
     expect(bobs.filter((row) => annasIds.has(row.id) || annasIds.has(row.guestId))).toEqual([])
   })
 
+  it('tells guests which nights are taken, but not by whom', async () => {
+    const cookie = await visit()
+    const booked = (await (await get('/api/booked', cookie)).json()) as object[]
+    expect(booked.length).toBeGreaterThan(50)
+    for (const stay of booked) expect(Object.keys(stay)).toEqual(['siteId', 'arrive', 'depart'])
+
+    const demoId = cookie.split('=')[1]!
+    await db
+      .update(reservations)
+      .set({ status: 'cancelled' })
+      .where(eq(reservations.demoId, demoId))
+    expect(await (await get('/api/booked', cookie)).json()).toEqual([])
+  })
+
   it('shows nothing without a valid copy', async () => {
     for (const cookie of ['', 'demo=nonsense', `demo=${crypto.randomUUID()}`]) {
       expect((await get('/api/reservations', cookie)).status).toBe(401)

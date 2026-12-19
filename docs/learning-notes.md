@@ -25,3 +25,11 @@
 - **One statement instead of a transaction.** `with ... insert ... insert` is all-or-nothing on its own, which suits a database
   reached over HTTP.
 - **Testing with the real thing.** PGlite is Postgres compiled to WebAssembly. A mocked database would never have tested the overlap rule.
+
+## Search and calendar
+- **Derived state.** Results, counts and the calendar are all `computed` from three things: the page address, the sites and the taken nights.
+  Nothing is stored twice, so nothing can disagree.
+- **Filter in the browser, decide on the server.** With 40 sites, filtering locally is instant. The API still checks at booking time,
+  because what the browser knows may be minutes old.
+- **Faceted counts.** Each filter choice is counted as if it were switched on, so nobody clicks into an empty result.
+- **Roving tabindex.** The calendar has over 1,000 buttons, but Tab stops once and arrow keys move inside, as in a spreadsheet.

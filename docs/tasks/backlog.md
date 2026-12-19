@@ -7,7 +7,7 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 | 1 | Setup: docs, skills, bare app + API, CI, first deploy | done |
 | 2 | Visual design: Home and the site map | done |
 | 3 | Database, seed data, private demo copies | done |
-| 4 | Search, filters, site details, browse by date | todo |
+| 4 | Search, filters, site details, browse by date | done |
 | 5 | Cart, mock checkout, confirmation with email preview | todo |
 | 6 | Host: Today, Calendar, Map | todo |
 | 7 | Host: Reservations, Guests, actions | todo |

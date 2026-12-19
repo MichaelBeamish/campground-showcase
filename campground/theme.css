@@ -18,6 +18,13 @@
   --color-ink: #1d2a23;
   --color-ink-soft: #52625a;
   --color-line: #ddd5c1;
+  --color-open: #86c06c; /* open nights on the calendar */
+  --color-open-edge: #5c9a45;
+  --color-taken: #f3eee3; /* booked nights on the calendar: quiet, so open ones stand out */
+  --color-taken-edge: #dfa99c;
+  --color-map-taken: #ebe5d8; /* sites on the map that can't be booked: stronger, to show up on grass */
+  --color-map-taken-edge: #c8503c;
+  --color-notice: #fbe1d9; /* behind "Booked on these dates" */
   --color-on-hero: #15332a; /* text over the big home page picture; go light if its sky is dark */
 
   /* Map and illustrations */

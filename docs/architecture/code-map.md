@@ -12,24 +12,30 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `campground/images.ts` | `IMAGES` and `AREA_IMAGES`: every picture, by where it's used |
 | `campground/theme.css` | Every color, font and corner size, for pages and drawings |
 | `shared/sites.ts` | What a site is; `listSites`, `fitsCamper`, `lowestRate` |
-| `shared/dates.ts` | Dates as `YYYY-MM-DD` text: `dateIn`, `addDays`, `nightsBetween`, `nextFriday` |
+| `shared/dates.ts` | Dates as `YYYY-MM-DD` text: `dateIn`, `addDays`, `nightsBetween`, `nextFriday`, `formatDay` |
+| `shared/availability.ts` | `isOpen`, `latestDeparture`: which nights are taken |
 | `shared/picture.ts` | The `Picture` type: a drawing or an image file |
 | `src/main.ts` | Entry: sets the page title, mounts the app |
 | `src/App.vue` | The shell: the guest/host switch, then header, page and footer |
 | `src/router.ts` | Page addresses; `/sites` and `/host` load on demand; unknown addresses go home |
 | `src/style.css` | Tailwind, base styles, and shared pieces: buttons, cards, fields, page width |
+| `src/api.ts` | Calls the API; sets up the visitor's demo copy first |
+| `src/filters.ts` | The filters: matching, counting, and the page address |
+| `src/pickNights.ts` | Choosing a stay on the calendar: `tapDay`, `canDepart` |
 | `src/search.ts` | The guest's search, read from and written to the page address |
 | `src/components/GuestHeader.vue` | Logo and guest menu |
 | `src/components/GuestFooter.vue` | Contact details and the "this is a demo" note |
 | `src/components/SearchBox.vue` | Dates and camper length form |
+| `src/components/FilterBar.vue` | Filter buttons with counts, and the price limit |
+| `src/components/SiteCalendar.vue` | Browse by date: sites × days, open or booked |
 | `src/components/SiteMap.vue` | The map: the picture, a button per site, zoom |
 | `src/components/SiteDetails.vue` | One site's facts; a bottom sheet on phones |
 | `src/components/SitePicture.vue` | Shows a `Picture`, as a drawing or an image |
 | `src/pages/GuestHome.vue` | Guest home page |
-| `src/pages/GuestSites.vue` | Sites & Map: search, map, list, details |
+| `src/pages/GuestSites.vue` | Sites & Map: ties together search, filters, map, list, calendar and details |
 | `src/pages/HostToday.vue` | Host's Today page (placeholder until task #6) |
 | `worker/index.ts` | Entry: connects the API to the Neon database |
-| `worker/app.ts` | The API (Hono): `/api/health`, `/api/demo`, `/api/reservations`, and the check that keeps each visitor in their own copy |
+| `worker/app.ts` | The API (Hono): `/api/health`, `/api/demo`, `/api/booked` (no names), `/api/reservations`, and the check that keeps each visitor in their own copy |
 | `worker/demo.ts` | Demo copies: `createDemo`, `demoExists`, `removeOldDemos`, and the `DEMO` limits |
 | `worker/seed.ts` | `makeSeed`: invented guests and stays, dated around today |
 | `worker/db/schema.ts` | The tables: `demos`, `guests`, `reservations` |
@@ -55,5 +61,7 @@ Config: `cloudflare.config.ts` (hosting), `vite.config.ts` (app + API), `vitest.
 | How long demo copies live, or how many are kept | `DEMO` in `worker/demo.ts` |
 | How fast one address can make demo copies | `NEW_DEMO_LIMIT` in `cloudflare.config.ts` |
 | How many sample guests and stays there are | `SEED` in `worker/seed.ts` |
+| How many days the calendar shows | `CALENDAR` in `src/components/SiteCalendar.vue` |
+| What guests can filter by | `GROUPS` in `src/filters.ts` |
 | Map zoom limits | `ZOOM` in `src/components/SiteMap.vue` |
 | Add a page | `src/pages/`, then `src/router.ts` and `LINKS` in `src/components/GuestHeader.vue` |
