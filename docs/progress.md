@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2026-12-18 — Task #3 done: database, sample data, private demo copies
+- Neon project linked (Postgres 18, US East). Local work uses a lasting `dev` branch; `production` is still empty.
+- 60 invented guests and about 160 stays per copy, with arrivals, departures and free sites every day.
+- Verified: 36 tests, the database ones on a real Postgres. Breaking the double-booking rule, and the per-visitor filter, each made a test fail.
+- Verified on Neon `dev` through the local site: two browsers shared no rows; of 8 bookings sent at once, 1 succeeded and 7
+  were refused; making a copy took 0.2 to 0.6 s.
+- Code review found that a script could push out visitors' copies by making thousands. Fixed with a limit per address.
+- Kept Neon's HTTP driver instead of Cloudflare Hyperdrive, which Neon's guide suggests: one less service for a small demo.
+
 ## 2026-12-18 — Task #2 done: visual design, Home and the site map
 - Pine, cream, amber and rust, with our own illustrations. Colors, fonts and corners live in `campground/theme.css`, pictures in `campground/images.ts`.
 - 40 sites in four areas. The map is a picture with a real button per site, plus zoom, a list, and a details sheet on phones.

@@ -3,14 +3,14 @@ import { useRouter } from 'vue-router'
 import { AREAS, SITES } from '../../campground/areas'
 import { CAMPGROUND } from '../../campground/details'
 import { AREA_IMAGES, IMAGES } from '../../campground/images'
-import { toDateText } from '../../shared/dates'
+import { dateIn } from '../../shared/dates'
 import { lowestRate } from '../../shared/sites'
 import SearchBox from '../components/SearchBox.vue'
 import SitePicture from '../components/SitePicture.vue'
 import { readSearch, writeSearch, type Search } from '../search'
 
 const router = useRouter()
-const search = readSearch({}, toDateText(new Date()))
+const search = readSearch({}, dateIn(CAMPGROUND.timeZone))
 
 const areas = AREAS.map((area) => ({
   ...area,

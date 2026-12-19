@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, nextFriday, toDateText } from './dates'
+import { addDays, dateIn, nextFriday, nightsBetween } from './dates'
 
 describe('dates', () => {
-  it('uses the local calendar date, even late in the evening', () => {
-    expect(toDateText(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05')
+  it('uses the calendar date of the time zone it is given', () => {
+    const lateEvening = new Date('2026-01-06T03:30:00Z')
+    expect(dateIn('America/New_York', lateEvening)).toBe('2026-01-05')
+    expect(dateIn('UTC', lateEvening)).toBe('2026-01-06')
+  })
+
+  it('counts nights, also across a clock change', () => {
+    expect(nightsBetween('2026-03-06', '2026-03-09')).toBe(3)
   })
 
   it('adds days across months, years and clock changes', () => {

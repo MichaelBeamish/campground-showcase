@@ -48,7 +48,7 @@ amend pushed commits, force-push, or skip hooks unless the owner asks.
 
 ## Stack (ADR 0001)
 Vue 3 `<script setup>` · Vue Router · TypeScript (strict) · Vite · Tailwind CSS · Hono API on Cloudflare Workers ·
-Neon Postgres + Drizzle (from task #3) · Vitest · ESLint + Prettier · pnpm. TypeScript stays on 6.x, as in the sister projects.
+Neon Postgres + Drizzle (tests run on PGlite) · Vitest · ESLint + Prettier · pnpm. TypeScript stays on 6.x, as in the sister projects.
 
 ## Code conventions
 - Pure logic (no DOM, Vue, or database) in plain `.ts` modules with tests beside them; components and routes stay thin.
@@ -66,6 +66,8 @@ Requires Node >= 22.12 and pnpm (version pinned in `package.json`).
 | `pnpm preview` | Run the production build locally |
 | `pnpm exec cf deploy` | Build and publish the live site, by hand, only with the owner's OK |
 | `pnpm test` | Unit tests once (Vitest) |
+| `pnpm db:generate --name <what>` | Write a migration after changing `worker/db/schema.ts` |
+| `pnpm db:migrate` | Apply migrations to the linked Neon branch (`dev`; the live `production` branch only with the owner's OK) |
 | `pnpm typecheck` | Type-check app, API and config |
 | `pnpm lint` | ESLint |
 | `pnpm format` / `pnpm format:check` | Prettier write / check (Markdown excluded) |

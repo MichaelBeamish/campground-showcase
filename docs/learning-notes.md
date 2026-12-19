@@ -15,3 +15,13 @@
 - **Real buttons over the map.** Sites are HTML buttons placed in percentages over the picture, so keyboards and screen readers work for
   free, and any picture can be the map.
 - **State in the URL.** The search lives in the page address, so Back, reload and sharing a link all work.
+
+## Database
+- **Exclusion constraint.** Like a unique rule, but for "overlaps" instead of "equals". *Interview line:* "Checking for a free
+  site and then inserting is a race condition; two requests can both pass the check. I let Postgres enforce it."
+- **Half-open ranges.** A stay is `[arrive, depart)`: the last day isn't included, so same-day turnover just works.
+- **Tenant isolation.** Each demo copy is a tenant. The ID comes from an HttpOnly cookie, one middleware checks it, and foreign keys
+  include it, so even a bug can't link a stay to another visitor's guest.
+- **One statement instead of a transaction.** `with ... insert ... insert` is all-or-nothing on its own, which suits a database
+  reached over HTTP.
+- **Testing with the real thing.** PGlite is Postgres compiled to WebAssembly. A mocked database would never have tested the overlap rule.

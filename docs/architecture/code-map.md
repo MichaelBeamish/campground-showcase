@@ -12,7 +12,7 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `campground/images.ts` | `IMAGES` and `AREA_IMAGES`: every picture, by where it's used |
 | `campground/theme.css` | Every color, font and corner size, for pages and drawings |
 | `shared/sites.ts` | What a site is; `listSites`, `fitsCamper`, `lowestRate` |
-| `shared/dates.ts` | Dates as `YYYY-MM-DD` text: `toDateText`, `addDays`, `nextFriday` |
+| `shared/dates.ts` | Dates as `YYYY-MM-DD` text: `dateIn`, `addDays`, `nightsBetween`, `nextFriday` |
 | `shared/picture.ts` | The `Picture` type: a drawing or an image file |
 | `src/main.ts` | Entry: sets the page title, mounts the app |
 | `src/App.vue` | The shell: the guest/host switch, then header, page and footer |
@@ -28,12 +28,18 @@ missing here or a listed file doesn't exist. Tests sit beside the code they cove
 | `src/pages/GuestHome.vue` | Guest home page |
 | `src/pages/GuestSites.vue` | Sites & Map: search, map, list, details |
 | `src/pages/HostToday.vue` | Host's Today page (placeholder until task #6) |
-| `worker/index.ts` | The API (Hono): `/api/health` |
+| `worker/index.ts` | Entry: connects the API to the Neon database |
+| `worker/app.ts` | The API (Hono): `/api/health`, `/api/demo`, `/api/reservations`, and the check that keeps each visitor in their own copy |
+| `worker/demo.ts` | Demo copies: `createDemo`, `demoExists`, `removeOldDemos`, and the `DEMO` limits |
+| `worker/seed.ts` | `makeSeed`: invented guests and stays, dated around today |
+| `worker/db/schema.ts` | The tables: `demos`, `guests`, `reservations` |
+| `worker/db/connect.ts` | `connect` to Neon, and the `Database` type |
+| `worker/db/testDatabase.ts` | `openTestDatabase`: a real Postgres (PGlite) inside the tests |
 
-`campground/art/` holds the drawings. `src/theme.test.ts` keeps colors in the theme file only;
+`drizzle/` holds the database migrations; `0001` is the double-booking rule, written by hand. `campground/art/` holds the drawings. `src/theme.test.ts` keeps colors in the theme file only;
 `campground/campground.test.ts` checks the campground's own data.
 
-Config: `cloudflare.config.ts` (hosting), `vite.config.ts` (app + API), `vitest.config.ts` (tests, plain Node).
+Config: `cloudflare.config.ts` (hosting), `vite.config.ts` (app + API), `vitest.config.ts` (tests, plain Node), `drizzle.config.ts` (migrations), `neon.ts` (Neon branches).
 
 ## To change X, edit Y
 
@@ -45,5 +51,9 @@ Config: `cloudflare.config.ts` (hosting), `vite.config.ts` (app + API), `vitest.
 | Sites, rates, hookups, or a new kind such as cabins | `campground/areas.ts` |
 | The map | `campground/art/map.svg`, then each site's `x`, `y`, `turn` in `campground/areas.ts` |
 | Buttons, cards and fields everywhere | `src/style.css` |
+| A table or column | `worker/db/schema.ts`, then `pnpm db:generate` and `pnpm db:migrate` |
+| How long demo copies live, or how many are kept | `DEMO` in `worker/demo.ts` |
+| How fast one address can make demo copies | `NEW_DEMO_LIMIT` in `cloudflare.config.ts` |
+| How many sample guests and stays there are | `SEED` in `worker/seed.ts` |
 | Map zoom limits | `ZOOM` in `src/components/SiteMap.vue` |
 | Add a page | `src/pages/`, then `src/router.ts` and `LINKS` in `src/components/GuestHeader.vue` |

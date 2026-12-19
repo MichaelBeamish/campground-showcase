@@ -1,16 +1,19 @@
 /** Calendar dates as `YYYY-MM-DD` text. No times or time zones, so a stay can't shift by a day. */
 
-/** The calendar date where the visitor is. */
-export function toDateText(date: Date): string {
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${date.getFullYear()}-${month}-${day}`
+/** The calendar date in a time zone, such as the campground's, at a given moment. */
+export function dateIn(timeZone: string, moment = new Date()): string {
+  // The Canadian English format happens to be YYYY-MM-DD.
+  return new Intl.DateTimeFormat('en-CA', { timeZone }).format(moment)
 }
 
 export function addDays(dateText: string, days: number): string {
   const date = new Date(`${dateText}T00:00:00Z`)
   date.setUTCDate(date.getUTCDate() + days)
   return date.toISOString().slice(0, 10)
+}
+
+export function nightsBetween(arrive: string, depart: string): number {
+  return (Date.parse(depart) - Date.parse(arrive)) / 86_400_000
 }
 
 /** The first Friday after the given date: a friendly default for a weekend stay. */
