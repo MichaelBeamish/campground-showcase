@@ -1,7 +1,7 @@
-import { Hono } from 'hono'
+import { createApp, type Limiter } from './app'
+import { connect } from './db/connect'
 
-const app = new Hono()
-
-app.get('/api/health', (c) => c.json({ ok: true }))
-
-export default app
+export default createApp<{ DATABASE_URL: string; NEW_DEMO_LIMIT: Limiter }>(
+  (env) => connect(env.DATABASE_URL),
+  (env) => env.NEW_DEMO_LIMIT,
+)

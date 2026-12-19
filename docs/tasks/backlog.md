@@ -6,8 +6,8 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 |---|---|---|
 | 1 | Setup: docs, skills, bare app + API, CI, first deploy | done |
 | 2 | Visual design: Home and the site map | done |
-| 3 | Database, seed data, private demo copies | todo |
-| 4 | Search, filters, site details | todo |
+| 3 | Database, seed data, private demo copies | done |
+| 4 | Search, filters, site details, browse by date | todo |
 | 5 | Cart, mock checkout, confirmation with email preview | todo |
 | 6 | Host: Today, Calendar, Map | todo |
 | 7 | Host: Reservations, Guests, actions | todo |
@@ -27,16 +27,21 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 - **Accept:** overlapping stays on a site are refused by the database, and same-day turnover is allowed (tested); about 60 guests and 150
   reservations, dated around today; two browsers can't see each other's data (tested); old copies are deleted.
 
-### 4. Search, filters, site details *(rough)*
+### 4. Search, filters, site details, browse by date *(rough)*
 - **Accept:** dates, camper length, hookups, back-in/pull-through, surface and max price all filter the map and list together,
   with match counts; a site too short for the camper never shows as available.
+- **Browse by date (owner's idea):** for a guest who can't find a spot, an availability calendar of sites × dates shows when each
+  site is open or booked, for all sites or only those matching the filters (dates aside). Picking open nights there sets
+  the dates. A search with no results leads to it. Guests see only "booked", never by whom. It works on a phone.
+  Task #6's host calendar reuses the same grid.
 
 ### 5. Cart, checkout, confirmation *(rough)*
 - **Accept:** several sites with different dates in one checkout; prefilled, editable test card that is never sent; prices
   computed by the API; a clear message if a site was just taken; email preview; one browser test of the full booking.
 
 ### 6. Host: Today, Calendar, Map *(rough)*
-- **Accept:** a booking made as a guest shows right away; the calendar is usable on a phone.
+- **Accept:** a booking made as a guest shows right away; the calendar is usable on a phone; a copy made days ago still
+  makes sense (late arrivals and departures are shown as overdue).
 
 ### 7. Host: Reservations, Guests, actions *(rough)*
 - **Accept:** search, full guest details and stay history; check in, check out, cancel; a cancelled stay frees the site.

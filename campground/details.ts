@@ -8,6 +8,8 @@ export const CAMPGROUND = {
   phone: '(555) 555-0142',
   email: 'hello@example.com',
   address: '1 Lantern Cove Road',
+  /** Decides what "today" is at the campground, wherever the visitor is. */
+  timeZone: 'America/New_York',
   checkIn: '2 pm',
   checkOut: '11 am',
   directions:

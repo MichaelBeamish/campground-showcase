@@ -2,7 +2,8 @@
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { AREAS, SITES } from '../../campground/areas'
-import { toDateText } from '../../shared/dates'
+import { CAMPGROUND } from '../../campground/details'
+import { dateIn } from '../../shared/dates'
 import { fitsCamper, type Site } from '../../shared/sites'
 import SearchBox from '../components/SearchBox.vue'
 import SiteDetails from '../components/SiteDetails.vue'
@@ -12,7 +13,7 @@ import { readSearch, writeSearch, type Search } from '../search'
 const route = useRoute()
 const router = useRouter()
 
-const search = computed(() => readSearch(route.query, toDateText(new Date())))
+const search = computed(() => readSearch(route.query, dateIn(CAMPGROUND.timeZone)))
 const fits = (site: Site) => fitsCamper(site, search.value.length)
 const fitCount = computed(() => SITES.filter(fits).length)
 

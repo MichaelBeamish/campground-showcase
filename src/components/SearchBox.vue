@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { reactive, watch } from 'vue'
-import { addDays, toDateText } from '../../shared/dates'
+import { CAMPGROUND } from '../../campground/details'
+import { addDays, dateIn } from '../../shared/dates'
 import type { Search } from '../search'
 
 const props = defineProps<{ search: Search; button: string }>()
 const emit = defineEmits<{ search: [search: Search] }>()
 
-const today = toDateText(new Date())
+const today = dateIn(CAMPGROUND.timeZone)
 const form = reactive({ ...props.search, length: props.search.length ?? ('' as number | '') })
 
 // The address can change under the form, for example with the Back button.

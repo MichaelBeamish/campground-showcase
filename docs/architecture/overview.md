@@ -3,7 +3,7 @@
 One Cloudflare Worker serves everything: the built Vue app as static files, and the API under `/api/*`.
 
 ```
-browser ── Vue app (src/) ── /api/* ── Hono (worker/) ── Postgres on Neon (task #3)
+browser ── Vue app (src/) ── /api/* ── Hono (worker/) ── Postgres on Neon
                  └──────── campground/ ────────┘
 ```
 
@@ -11,4 +11,8 @@ browser ── Vue app (src/) ── /api/* ── Hono (worker/) ── Postgre
 - **`src/`**: the Vue app. `/host` pages load on demand, so guests never download them.
 - **`worker/`**: the API. It decides availability and prices; the browser's numbers are never trusted.
 - **One address for site and API** means no CORS setup and one thing to deploy.
-- **Demo copies** (ADR 0002) and **double-booking protection in the database** (ADR 0001) arrive with task #3.
+- **Demo copies** (ADR 0002): the app calls `POST /api/demo` first, which sets a cookie naming the visitor's copy. Every
+  later route runs behind one check that reads that cookie, and every query filters on the copy's ID.
+- **Double-booking** is refused by Postgres itself (`drizzle/0001`), so two people booking at once can't both succeed.
+- **Two databases:** Neon's `dev` branch for local work, `production` for the live site. Tests use PGlite, a real
+  Postgres inside the test run, with the same migrations.

@@ -27,3 +27,4 @@ coverage/
 Thumbs.db
 desktop.ini
 *.local
+.neon

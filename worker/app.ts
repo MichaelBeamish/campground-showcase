@@ -1,0 +1,84 @@
+import { asc, and, eq } from 'drizzle-orm'
+import { Hono } from 'hono'
+import { getCookie, setCookie } from 'hono/cookie'
+import type { Database } from './db/connect'
+import { guests, reservations } from './db/schema'
+import { createDemo, DEMO, demoExists } from './demo'
+
+const COOKIE = 'demo'
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
+
+/** The part of Cloudflare's rate limiter we use. */
+export type Limiter = { limit(options: { key: string }): Promise<{ success: boolean }> }
+type Env<B> = { Bindings: B; Variables: { db: Database; demoId: string } }
+
+/** Builds the API. The caller says how to reach the database and limiter, so tests can bring their own. */
+export function createApp<B extends object>(
+  openDatabase: (env: B) => Database,
+  newDemoLimiter: (env: B) => Limiter,
+) {
+  const app = new Hono<Env<B>>()
+
+  app.get('/api/health', (c) => c.json({ ok: true }))
+
+  app.use('/api/*', async (c, next) => {
+    c.set('db', openDatabase(c.env))
+    await next()
+  })
+
+  /** The website calls this first. It keeps the visitor's copy if there is one, or makes it. */
+  app.post('/api/demo', async (c) => {
+    const current = getCookie(c, COOKIE)
+    if (current && UUID.test(current) && (await demoExists(c.var.db, current))) {
+      return c.json({ created: false })
+    }
+    // Cloudflare sets this header itself, so a visitor can't fake it.
+    const address = c.req.header('cf-connecting-ip') ?? 'unknown'
+    if (!(await newDemoLimiter(c.env).limit({ key: address })).success) {
+      return c.json({ error: 'too-many-demos' }, 429)
+    }
+    setCookie(c, COOKIE, await createDemo(c.var.db), {
+      httpOnly: true,
+      secure: new URL(c.req.url).protocol === 'https:',
+      sameSite: 'Lax',
+      path: '/',
+      maxAge: DEMO.keepDays * 24 * 60 * 60,
+    })
+    return c.json({ created: true }, 201)
+  })
+
+  // Every route below works inside the visitor's own copy, and nothing else.
+  app.use('/api/*', async (c, next) => {
+    const id = getCookie(c, COOKIE)
+    if (!id || !UUID.test(id) || !(await demoExists(c.var.db, id))) {
+      return c.json({ error: 'no-demo' }, 401)
+    }
+    c.set('demoId', id)
+    await next()
+  })
+
+  app.get('/api/reservations', async (c) => {
+    const rows = await c.var.db
+      .select({
+        id: reservations.id,
+        code: reservations.code,
+        siteId: reservations.siteId,
+        arrive: reservations.arrive,
+        depart: reservations.depart,
+        status: reservations.status,
+        total: reservations.total,
+        guestId: reservations.guestId,
+        guestName: guests.name,
+      })
+      .from(reservations)
+      .innerJoin(
+        guests,
+        and(eq(guests.demoId, reservations.demoId), eq(guests.id, reservations.guestId)),
+      )
+      .where(eq(reservations.demoId, c.var.demoId))
+      .orderBy(asc(reservations.arrive), asc(reservations.siteId))
+    return c.json(rows)
+  })
+
+  return app
+}
