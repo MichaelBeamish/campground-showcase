@@ -1,19 +1,27 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { nextTick, onMounted, ref } from 'vue'
 import HostHeader from '../components/HostHeader.vue'
 import { loadReservations } from '../reservations'
+import { focusPage } from '../router'
 
 // Loads every time the host side opens, so a booking just made as a guest is there.
 const loading = ref<'busy' | 'ready' | 'failed'>('busy')
+const focusInPage = () => !!document.activeElement?.closest('main')
 async function load() {
+  let hadFocus = focusInPage()
   loading.value = 'busy'
   try {
     await loadReservations()
+    hadFocus ||= focusInPage()
     loading.value = 'ready'
   } catch (error) {
     console.error(error)
+    hadFocus ||= focusInPage()
     loading.value = 'failed'
   }
+  // The message just made way for the page. Focus that was in it goes along, instead of getting lost.
+  await nextTick()
+  if (hadFocus) focusPage()
 }
 onMounted(load)
 </script>

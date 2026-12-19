@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2026-12-18 — Task #8: guest pages, phone and accessibility pass, README
+- Rates, Amenities, Things to Do, Rules & FAQ, Contact. Rates are worked out from the sites; the text pages are data in
+  `campground/pages.ts`, so a real campground can add one without code.
+- On phones and tablets the guest menu folds behind a button. Sites & Map moved into it; the cart stays out.
+- Every page has its own tab title and a "Skip to content" button, and focus moves to a new page when it opens.
+- Checked all 13 pages at 360 and 1280 px for overflow, contrast, names, headings and tap sizes.
+- Code review found two bugs, fixed: a photo as the logo kept the app from starting, and focus got lost while the host side loaded.
+- The live site still shows the starter page. Updating it, then the portfolio card, come next, each with the owner's OK.
+
 ## 2026-12-18 — Task #7: host actions, Reservations and Guests
 - Check in, check out and cancel from any reservation. Leaving early frees the nights that are left, and the total stays the same.
 - Reservations and Guests pages with search. Bookings with the same email show as one guest.

@@ -52,3 +52,11 @@
 - **Optimistic locking.** The update only applies if the status is still the one we read. If two tabs act at once, the second gets a 409.
 - **Snapshot or reference?** Each booking keeps the guest's details as they were typed. Grouping by email happens when showing them, so a
   stranger typing someone's email can't change that person's earlier records.
+
+## Guest pages and accessibility
+- **A single-page app must do what the browser did.** Without a page load, nothing renames the tab or tells a screen reader
+  that the page changed. `router.afterEach` sets the title and moves focus to `<main>`.
+- **Content as data.** Three pages share one component and differ only in `campground/pages.ts`. Rates are *derived* from the
+  sites instead of typed again, so there is a single source of truth for prices.
+- **Disclosure pattern.** The phone menu is a button with `aria-expanded` and plain links. ARIA's `menu` role is for
+  app-style menus with arrow keys, and would make a list of links harder to use.

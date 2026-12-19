@@ -46,7 +46,7 @@ const nights = (stay: Reservation) => nightsBetween(stay.arrive, stay.depart)
         </button>
         <a
           :href="`tel:${stay.phone}`"
-          class="flex min-h-11 items-center text-sm font-semibold whitespace-nowrap underline underline-offset-4"
+          class="flex min-h-11 min-w-6 items-center text-sm font-semibold whitespace-nowrap underline underline-offset-4"
           :aria-label="`Call ${stay.guestName}, ${stay.phone}`"
         >
           <span class="sm:hidden">Call</span>
