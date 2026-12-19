@@ -1,0 +1,45 @@
+/*
+ * The look of the whole site. Change a value here and every page, the map and the illustrations follow.
+ * Components only use these names, never colors of their own (src/theme.test.ts checks).
+ */
+@import '@fontsource-variable/bitter';
+@import '@fontsource-variable/figtree';
+
+@theme static {
+  /* Interface */
+  --color-primary: #1f4636;
+  --color-primary-strong: #15332a;
+  --color-on-primary: #fdf9f0;
+  --color-accent: #f2a93b;
+  --color-accent-strong: #e0921d;
+  --color-on-accent: #1d2a23;
+  --color-page: #fbf6ea;
+  --color-card: #fffdf8;
+  --color-ink: #1d2a23;
+  --color-ink-soft: #52625a;
+  --color-line: #ddd5c1;
+  --color-on-hero: #15332a; /* text over the big home page picture; go light if its sky is dark */
+
+  /* Map and illustrations */
+  --color-art-sky: #bfdcd8;
+  --color-art-glow: #fbe3b4;
+  --color-art-hills: #8fb3a3;
+  --color-art-hills-far: #b5cdbc;
+  --color-art-water: #78b3ba;
+  --color-art-water-light: #a5d0d1;
+  --color-art-grass: #c4d3a0;
+  --color-art-grass-dark: #a3ba7e;
+  --color-art-trees: #3f7259;
+  --color-art-trees-dark: #28523f;
+  --color-art-sand: #eedcae;
+  --color-art-road: #f1e9d6;
+  --color-art-wood: #8d6444;
+  --color-art-camper: #f3dfb9; /* camper and building walls */
+  --color-art-trim: #c4674a; /* camper stripes, roofs, canoe */
+
+  /* Type and shape */
+  --font-display: 'Bitter Variable', Georgia, serif;
+  --font-body: 'Figtree Variable', system-ui, sans-serif;
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+}

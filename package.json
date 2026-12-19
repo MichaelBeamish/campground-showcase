@@ -19,6 +19,8 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@fontsource-variable/bitter": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
     "hono": "^5.0.3",
     "vue": "^3.5.47",
     "vue-router": "^5.7.5"

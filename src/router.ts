@@ -5,9 +5,11 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: GuestHome },
+    { path: '/sites', component: () => import('./pages/GuestSites.vue') },
     // Loaded on demand, so guests never download the host pages.
     { path: '/host', component: () => import('./pages/HostToday.vue') },
     { path: '/:rest(.*)*', redirect: '/' },
   ],
-  scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },
+  // A new search on the same page keeps its place; a new page starts at the top.
+  scrollBehavior: (to, from, saved) => saved ?? (to.path === from.path ? false : { top: 0 }),
 })

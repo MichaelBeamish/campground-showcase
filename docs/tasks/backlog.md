@@ -5,7 +5,7 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 | # | Task | Status |
 |---|---|---|
 | 1 | Setup: docs, skills, bare app + API, CI, first deploy | done |
-| 2 | Visual design: Home and the site map | todo |
+| 2 | Visual design: Home and the site map | done |
 | 3 | Database, seed data, private demo copies | todo |
 | 4 | Search, filters, site details | todo |
 | 5 | Cart, mock checkout, confirmation with email preview | todo |
@@ -45,4 +45,5 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 - **Accept:** all guest pages written; keyboard and phone pass on every page; README with screenshots; portfolio card.
 
 ## Ideas for later
+A proper logo and richer images ·
 Drag a reservation to move it · firewood add-ons · site lock fee · real email · sharing a demo copy between devices

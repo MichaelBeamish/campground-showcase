@@ -4,6 +4,6 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     environment: 'node',
-    include: ['{src,worker,campground}/**/*.test.ts'],
+    include: ['{src,worker,campground,shared}/**/*.test.ts'],
   },
 })

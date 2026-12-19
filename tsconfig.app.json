@@ -8,5 +8,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "campground/**/*.ts"]
+  "include": ["src/**/*.ts", "src/**/*.vue", "campground/**/*.ts", "shared/**/*.ts"]
 }
