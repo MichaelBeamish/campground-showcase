@@ -1,6 +1,7 @@
 /** Makes up the sample guests and stays for a demo copy, always dated around today. Nobody here is real. */
 import { addDays, nightsBetween } from '../shared/dates'
 import { fitsCamper, type Site } from '../shared/sites'
+import { makeCode } from './booking'
 import type { guests, reservations } from './db/schema'
 
 type Guest = Omit<typeof guests.$inferInsert, 'demoId'>
@@ -54,6 +55,7 @@ function randomFrom(seed: number): () => number {
 
 export function makeSeed(today: string, sites: Site[]) {
   const random = randomFrom(SEED.random)
+  const codeRandom = randomFrom(SEED.random)
   const whole = (min: number, max: number) => min + Math.floor(random() * (max - min + 1))
   const pick = <T>(items: T[]) => items[whole(0, items.length - 1)]!
   const shuffle = <T>(items: T[]) =>
@@ -96,7 +98,7 @@ export function makeSeed(today: string, sites: Site[]) {
     if (!guest) return
     stays.push({
       id: crypto.randomUUID(),
-      code: `LC-${1001 + stays.length}`,
+      code: makeCode(codeRandom),
       guestId: guest.id,
       siteId: site.id,
       arrive,

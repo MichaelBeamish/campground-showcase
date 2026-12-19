@@ -1,8 +1,11 @@
 import { and, asc, eq, gt, ne } from 'drizzle-orm'
 import { Hono } from 'hono'
 import { getCookie, setCookie } from 'hono/cookie'
+import { SITES } from '../campground/areas'
 import { CAMPGROUND } from '../campground/details'
+import { checkBooking, type Confirmation } from '../shared/booking'
 import { dateIn } from '../shared/dates'
+import { saveBooking } from './booking'
 import type { Database } from './db/connect'
 import { guests, reservations } from './db/schema'
 import { createDemo, DEMO, demoExists } from './demo'
@@ -76,6 +79,18 @@ export function createApp<B extends object>(
         ),
       )
     return c.json(rows)
+  })
+
+  app.post('/api/bookings', async (c) => {
+    const input: unknown = await c.req.json().catch(() => null)
+    const booking = checkBooking(input, SITES, dateIn(CAMPGROUND.timeZone))
+    if (!booking.ok) return c.json({ error: 'invalid', message: booking.message }, 400)
+
+    const { guest, stays } = booking
+    const code = await saveBooking(c.var.db, c.var.demoId, guest, stays)
+    if (!code) return c.json({ error: 'taken' }, 409)
+    const total = stays.reduce((sum, stay) => sum + stay.total, 0)
+    return c.json({ code, total, guest, stays } satisfies Confirmation, 201)
   })
 
   app.get('/api/reservations', async (c) => {

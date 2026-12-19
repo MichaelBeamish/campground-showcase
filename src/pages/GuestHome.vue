@@ -52,10 +52,22 @@ function findSites(search: Search) {
     <section class="page pb-14">
       <h2 class="text-3xl font-bold">Pick your spot</h2>
       <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <li v-for="area in areas" :key="area.id" class="card flex flex-col overflow-hidden">
+        <li
+          v-for="area in areas"
+          :key="area.id"
+          class="card group relative flex flex-col overflow-hidden transition-shadow hover:shadow-lg motion-reduce:transition-none"
+        >
           <SitePicture v-if="area.picture" :picture="area.picture" class="aspect-12/7" />
           <div class="flex grow flex-col p-4">
-            <h3 class="text-xl font-bold">{{ area.name }}</h3>
+            <h3 class="text-xl font-bold">
+              <!-- One link, stretched over the whole card, so screen readers hear a short name. -->
+              <RouterLink
+                :to="{ path: '/sites', query: { area: area.name } }"
+                class="underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-card"
+              >
+                {{ area.name }}
+              </RouterLink>
+            </h3>
             <p class="mt-1 grow text-ink-soft">{{ area.blurb }}</p>
             <p class="mt-3">
               From <strong class="text-lg">${{ area.from }}</strong> a night

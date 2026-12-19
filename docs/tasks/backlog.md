@@ -8,7 +8,7 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 | 2 | Visual design: Home and the site map | done |
 | 3 | Database, seed data, private demo copies | done |
 | 4 | Search, filters, site details, browse by date | done |
-| 5 | Cart, mock checkout, confirmation with email preview | todo |
+| 5 | Cart, mock checkout, confirmation with email preview | done |
 | 6 | Host: Today, Calendar, Map | todo |
 | 7 | Host: Reservations, Guests, actions | todo |
 | 8 | Remaining guest pages; phone, accessibility and speed pass; README; portfolio link | todo |
@@ -37,14 +37,16 @@ Status: `todo` · `planned` · `in-progress` · `done` · `dropped`. One task at
 
 ### 5. Cart, checkout, confirmation *(rough)*
 - **Accept:** several sites with different dates in one checkout; prefilled, editable test card that is never sent; prices
-  computed by the API; a clear message if a site was just taken; email preview; one browser test of the full booking.
+  computed by the API; a clear message if a site was just taken; email preview. The home page's area cards open the map filtered to that area.
+- **Left out of the MVP (owner's decision, 2026-12-18):** taxes and fees, and an automated browser test (Playwright).
 
 ### 6. Host: Today, Calendar, Map *(rough)*
 - **Accept:** a booking made as a guest shows right away; the calendar is usable on a phone; a copy made days ago still
   makes sense (late arrivals and departures are shown as overdue).
 
 ### 7. Host: Reservations, Guests, actions *(rough)*
-- **Accept:** search, full guest details and stay history; check in, check out, cancel; a cancelled stay frees the site.
+- **Accept:** search, full guest details and stay history; check in, check out, cancel; a cancelled stay frees the site. Decide what to do
+  when the same person books twice: each checkout makes a new guest for now.
 
 ### 8. Finish *(rough)*
 - **Accept:** all guest pages written; keyboard and phone pass on every page; README with screenshots; portfolio card.

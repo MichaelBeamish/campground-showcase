@@ -41,7 +41,8 @@
   --color-art-sand: #eedcae;
   --color-art-road: #f1e9d6;
   --color-art-wood: #8d6444;
-  --color-art-camper: #f3dfb9; /* camper and building walls */
+  --color-art-camper: #f6f9f7; /* camper and building walls: cool white, so they stand out from the sand */
+  --color-art-tent-door: #1b1b1a;
   --color-art-trim: #c4674a; /* camper stripes, roofs, canoe */
 
   /* Type and shape */

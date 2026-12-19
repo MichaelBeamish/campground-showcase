@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SITES } from '../campground/areas'
+import { AREAS, SITES } from '../campground/areas'
 import {
   filterChoices,
   matchesFilters,
@@ -48,6 +48,12 @@ describe('filters', () => {
     const hookups = filterChoices(SITES, SITES, filters).find((group) => group.id === 'hookups')!
     const sewer = hookups.choices.find((choice) => choice.value === 'sewer')!
     expect(sewer.count).toBe(matching({ hookups: ['water', 'sewer'] }).length)
+  })
+
+  it('can show one area, as the cards on the home page do', () => {
+    for (const { name, sites } of AREAS) {
+      expect(matching(readFilters({ area: name }))).toHaveLength(sites.length)
+    }
   })
 
   it('survives a round trip through the page address', () => {

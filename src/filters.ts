@@ -4,6 +4,7 @@ import type { Site } from '../shared/sites'
 
 /** `all`: a site needs every chosen feature (50 amp and sewer). `any`: one is enough (gravel or paved). */
 const GROUPS = {
+  area: { label: 'Area', needs: 'any' },
   hookups: { label: 'Hookups', needs: 'all' },
   access: { label: 'Parking', needs: 'any' },
   surface: { label: 'Surface', needs: 'any' },
@@ -16,6 +17,7 @@ export type Filters = Record<Group, string[]> & { maxRate: number | null }
 const GROUP_IDS = Object.keys(GROUPS) as Group[]
 export const NO_HOOKUPS = 'No hookups'
 export const NO_FILTERS: Filters = {
+  area: [],
   hookups: [],
   access: [],
   surface: [],
@@ -25,6 +27,7 @@ export const NO_FILTERS: Filters = {
 
 function features(site: Site, group: Group): string[] {
   if (group === 'hookups') return site.hookups.length ? site.hookups : [NO_HOOKUPS]
+  if (group === 'area') return [site.areaName]
   if (group === 'kind') return [site.kindLabel]
   return site[group] ? [site[group]] : []
 }
@@ -86,6 +89,7 @@ export function readFilters(query: LocationQuery): Filters {
     typeof value === 'string' ? value.split(',').filter(Boolean) : []
   const maxRate = Number(query.maxRate)
   return {
+    area: list(query.area),
     hookups: list(query.hookups),
     access: list(query.access),
     surface: list(query.surface),
